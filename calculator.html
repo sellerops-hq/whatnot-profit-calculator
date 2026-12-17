@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whatnot &amp; Reseller Fee Calculator — what you actually keep</title>
+<meta name="description" content="Free fee and profit calculator for Whatnot live sellers, eBay, Poshmark, Mercari, Depop and Etsy. 2026 fee rates, checked 18 December 2026.">
+<style>
+  :root{
+    --ink:#15181c; --body:#3d444d; --quiet:#6b7280; --line:#e3e7ec;
+    --bg:#f7f8fa; --card:#ffffff; --teal:#0f766e; --teal-soft:#e6f4f1;
+    --gold:#b45309; --gold-soft:#fdf3e3; --red:#b91c1c; --green:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+  header{margin-bottom:22px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  h1{font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em}
+  h1 span{color:var(--teal)}
+  .lede{color:var(--body);margin:0;max-width:58ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row > div{flex:1 1 220px;min-width:0}
+  label{display:block;font-size:13px;font-weight:600;color:var(--body);margin-bottom:5px}
+  input,select{width:100%;padding:11px 12px;border:1px solid #cfd6df;border-radius:10px;font-size:16px;
+    background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+  input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .hint{font-size:12px;color:var(--quiet);margin-top:5px}
+  .out{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .big{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0}
+  .big .k{font-size:14px;color:var(--body)}
+  .big .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .big .v.neg{color:var(--red)}
+  .big .v.pos{color:var(--green)}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th{font-weight:600;color:var(--quiet);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.num,th.num{text-align:right}
+  .neg{color:var(--red)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:4px 10px}
+  .warn{display:none;background:var(--gold-soft);border:1px solid #f3d6a8;color:#7c4a03;border-radius:12px;
+    padding:12px 14px;font-size:14px;margin-top:14px}
+  .cta{margin-top:22px;background:var(--ink);color:#fff;border-radius:16px;padding:22px}
+  .cta h2{margin:0 0 6px;font-size:18px;color:#fff}
+  .cta p{margin:0 0 14px;color:#c9d1d9;font-size:14px}
+  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;
+    padding:12px 18px;border-radius:10px;font-size:15px}
+  .btn.ghost{background:transparent;border:1px solid #3d4650;color:#e6edf3;margin-left:8px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+  summary{font-weight:600;cursor:pointer;font-size:15px}
+  details p{color:var(--body);font-size:14px;margin:10px 0 0}
+  footer{margin-top:28px;font-size:12px;color:var(--quiet);line-height:1.6}
+  footer a{color:var(--quiet)}
+  .src{margin-top:10px}
+  .src li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Free tool · no signup</div>
+    <h1>What does a sale actually leave you? <span>Fees, shipping, cost — in one number.</span></h1>
+    <p class="lede">Built for Whatnot live sellers who also list on eBay, Poshmark, Mercari, Depop or Etsy.
+      2026 fee rates, including Whatnot's tiered commission that started 21 September 2026.</p>
+    <div class="chips">
+      <span class="chip">Rates checked 18 Dec 2026</span>
+      <span class="chip">Works on your phone</span>
+      <span class="chip">Nothing saved, nothing sent</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="platform">Where it sold</label>
+        <select id="platform">
+          <option value="whatnot">Whatnot</option>
+          <option value="ebay">eBay</option>
+          <option value="poshmark">Poshmark</option>
+          <option value="mercari">Mercari</option>
+          <option value="depop">Depop</option>
+          <option value="etsy">Etsy</option>
+          <option value="vinted">Vinted</option>
+          <option value="facebook">Facebook Marketplace</option>
+        </select>
+      </div>
+      <div id="wnTierWrap">
+        <label for="tier">Your Whatnot tier (4-week period)</label>
+        <select id="tier">
+          <option value="Std" selected>Standard (up to $14,999)</option>
+          <option value="T1">Tier 1 ($15,000–$34,999)</option>
+          <option value="T2">Tier 2 ($35,000–$49,999)</option>
+          <option value="T3">Tier 3 ($50,000–$99,999)</option>
+          <option value="T4">Tier 4 ($100,000–$249,999)</option>
+          <option value="T5">Tier 5 ($250,000–$499,999)</option>
+          <option value="T6">Tier 6 ($500,000+)</option>
+        </select>
+      </div>
+      <div id="wnVertWrap">
+        <label for="vertical">Whatnot category</label>
+        <select id="vertical">
+          <option value="Sports">Sports</option>
+          <option value="TCG">TCG</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Other Collectibles">Other collectibles</option>
+          <option value="Coins">Coins</option>
+          <option value="Other" selected>Other / mixed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <div>
+        <label for="price">Item price ($)</label>
+        <input id="price" type="number" inputmode="decimal" value="45" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="ship">Buyer-paid shipping ($)</label>
+        <input id="ship" type="number" inputmode="decimal" value="4.85" min="0" step="0.01">
+        <div class="hint">What the buyer was charged</div>
+      </div>
+      <div>
+        <label for="tax">Sales tax the buyer paid ($)</label>
+        <input id="tax" type="number" inputmode="decimal" value="3.15" min="0" step="0.01">
+        <div class="hint">Fee basis on eBay, Depop, Etsy</div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <div>
+        <label for="label">Label you paid ($)</label>
+        <input id="label" type="number" inputmode="decimal" value="5.50" min="0" step="0.01">
+        <div class="hint">0 on Poshmark — the buyer pays it</div>
+      </div>
+      <div>
+        <label for="pack">Packing / supplies ($)</label>
+        <input id="pack" type="number" inputmode="decimal" value="0.35" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="cogs">What the item cost you ($)</label>
+        <input id="cogs" type="number" inputmode="decimal" value="20" min="0" step="0.01">
+        <div class="hint">For a lot: the cost per unit</div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <div>
+        <label for="tip">Tip you got ($)</label>
+        <input id="tip" type="number" inputmode="decimal" value="0" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="refund">Refund you gave ($)</label>
+        <input id="refund" type="number" inputmode="decimal" value="0" min="0" step="0.01">
+      </div>
+      <div id="etsyWrap" style="visibility:hidden">
+        <label>Etsy bank account</label>
+        <select id="etsyBank">
+          <option value="kr" selected>Korea (6.5% + $0.30)</option>
+          <option value="us">United States (3% + $0.25)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="warn" id="warn"></div>
+
+    <div class="out">
+      <div class="big">
+        <span class="k">You keep, after every cost</span>
+        <span class="v" id="profit">$0.00</span>
+      </div>
+      <table>
+        <thead><tr><th>Line</th><th class="num">$</th></tr></thead>
+        <tbody id="breakdown"></tbody>
+      </table>
+      <div class="big" style="padding-top:14px">
+        <span class="k">Break-even price on this platform</span>
+        <span class="v" id="breakeven" style="font-size:20px">$0.00</span>
+      </div>
+      <p class="hint" id="extra"></p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>One sale is easy. A whole show is not.</h2>
+    <p>Giveaways, a half-sold case, refunds that land on Tuesday, four shows a month — that is where the money hides.
+       The full tracker keeps all of it in one Excel / Google Sheets file.</p>
+    <a class="btn" href="#whats-inside">What is in the full tracker</a>
+    <a class="btn ghost" href="FREE_Whatnot_Show_Profit_Calculator.xlsx" download>Download this sheet (xlsx)</a>
+  </div>
+
+  <div id="whats-inside">
+    <details open>
+      <summary>Why a payout screen is not enough</summary>
+      <p>A payout tells you what arrived. It does not know what the item cost, what you paid to ship it, or what you gave away.
+         Most spreadsheets then charge commission on the whole order — Whatnot charges it on the item price only, and since
+         21 Sep 2026 your rate drops as your sales grow. Both details change the answer.</p>
+    </details>
+    <details>
+      <summary>What the fee numbers here are based on</summary>
+      <p>Every rate on this page was checked on 18 December 2026 against the platform's own fee page. That date matters:
+         Whatnot's tiered commission began 21 Sep 2026, Depop's US selling fee is now zero, and Mercari has charged a flat
+         10% selling fee since 6 Jan 2025.</p>
+    </details>
+    <details>
+      <summary>What this calculator does not do</summary>
+      <p>It does not track inventory, shows or giveaways across time, and it is not tax advice. It is one sale, checked properly.</p>
+    </details>
+  </div>
+
+  <footer>
+    <strong>Fee sources</strong> (checked 18 Dec 2026)
+    <ul class="src">
+      <li>Whatnot — help.whatnot.com/hc/en-us/articles/4847069165965 (updated 9 Dec 2026): tiered commission on GMV, payment processing 2.9% + $0.30 per order on the full order value.</li>
+      <li>eBay — ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364: 13.6% of the total sale for most categories, $0.30 per order at $10 or less, $0.40 above.</li>
+      <li>Poshmark — poshmark.com/posh_guide/get_started_on_poshmark: flat $2.95 under $15, 20% at $15 and above; the buyer pays the label.</li>
+      <li>Mercari — mercari.com/us/help_center/article/169 (updated 23 Oct 2026): 10% selling fee on item + buyer-paid shipping.</li>
+      <li>Depop — depophelp.zendesk.com/hc/en-gb/articles/360001791127: no US selling fee; payment processing 3.3% + $0.45.</li>
+      <li>Etsy — help.etsy.com/hc/en-us/articles/115014483627 and …/115015628847: listing $0.20, transaction 6.5%, processing by country.</li>
+    </ul>
+    Vinted and Facebook Marketplace rows are a starting point only — confirm them in your own market.
+  </footer>
+</div>
+
+<script>
+const RATES = {
+  // fee% on base, fixed, base code (1=item, 2=item+ship, 3=item+ship+tax), proc%, proc fixed, proc base
+  ebay:     {name:"eBay", rate:0.136, fixed:0.40, base:3, prate:0, pfixed:0, pbase:1},
+  poshmark: {name:"Poshmark", rate:0.20, fixed:0, base:1, prate:0, pfixed:0, pbase:1},
+  mercari:  {name:"Mercari", rate:0.10, fixed:0, base:2, prate:0, pfixed:0, pbase:1},
+  depop:    {name:"Depop", rate:0, fixed:0, base:1, prate:0.033, pfixed:0.45, pbase:3},
+  etsy:     {name:"Etsy", rate:0.065, fixed:0, base:3, prate:0.065, pfixed:0.30, pbase:3},
+  vinted:   {name:"Vinted", rate:0, fixed:0, base:1, prate:0, pfixed:0, pbase:1},
+  facebook: {name:"Facebook", rate:0.10, fixed:0.80, base:2, prate:0, pfixed:0, pbase:1},
+};
+const WN_GRID = {
+  Sports:[.08,.0775,.075,.0725,.07,.0675,.065],
+  TCG:[.08,.0775,.075,.0725,.07,.0675,.065],
+  Fashion:[.08,.07,.065,.055,.05,.045,.045],
+  "Other Collectibles":[.08,.0725,.065,.06,.05,.05,.05],
+  Coins:[.04,.039,.038,.037,.036,.0355,.035],
+  Other:[.08,.07,.065,.055,.04,.04,.04],
+};
+const TIER_IDX = {Std:0,T1:1,T2:2,T3:3,T4:4,T5:5,T6:6};
+
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const money = v => (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2);
+
+function bases(code, p, s, t){
+  return code === 1 ? p : code === 2 ? p + s : p + s + t;
+}
+
+function compute(){
+  const plat = $("platform").value;
+  const p = num("price"), s = num("ship"), t = num("tax");
+  const label = num("label"), pack = num("pack"), cogs = num("cogs");
+  const tip = num("tip"), refund = num("refund");
+
+  $("wnTierWrap").style.visibility = plat === "whatnot" ? "visible" : "hidden";
+  $("wnVertWrap").style.visibility = plat === "whatnot" ? "visible" : "hidden";
+  $("etsyWrap").style.visibility = plat === "etsy" ? "visible" : "hidden";
+
+  let fee = 0, proc = 0, feeLabel = "Marketplace fee", procLabel = "Payment processing", note = "";
+
+  if (plat === "whatnot"){
+    const vert = $("vertical").value;
+    const rate = (WN_GRID[vert] || WN_GRID["Other"])[TIER_IDX[$("tier").value]];
+    const feeBase = Math.min(p, 1500);
+    fee = feeBase * rate;
+    proc = (p + s + t) * 0.029 + 0.30;
+    feeLabel = `Commission ${(rate*100).toFixed(2)}% on item price`;
+    note = p > 1500 ? "Commission is charged on the first $1,500 of the item price." : "";
+  } else if (plat === "poshmark"){
+    fee = p < 15 ? 2.95 : p * 0.20;
+    proc = 0;
+    feeLabel = p < 15 ? "Flat $2.95 fee (sale under $15)" : "20% commission";
+    note = "The buyer pays the Poshmark label, so no label cost is counted.";
+  } else {
+    const r = RATES[plat];
+    fee = bases(r.base, p, s, t) * r.rate + r.fixed;
+    if (plat === "ebay"){
+      const b = p + s + t;
+      fee = b * 0.136 + (b <= 10 ? 0.30 : 0.40);
+      feeLabel = "Final value fee 13.6% + per-order fee";
+    }
+    if (plat === "facebook") fee = Math.max((p + s) * 0.10, 0.80);
+    proc = bases(r.pbase, p, s, t) * r.prate + r.pfixed;
+    if (plat === "etsy" && $("etsyBank").value === "us"){
+      proc = (p + s + t) * 0.03 + 0.25;
+      procLabel = "Payment processing 3% + $0.25 (US bank)";
+    }
+    if (proc === 0) procLabel = "No processing fee taken from you";
+    if (r.rate === 0 && r.prate === 0) feeLabel = "No selling fee";
+  }
+
+  const revenue = p + s + tip - refund;
+  const payout = revenue - fee - proc;
+  const profit = payout - label - pack - cogs;
+
+  const rows = [
+    ["Item price", p],
+    ["Buyer-paid shipping", s],
+    ["Tip", tip],
+    ["Refund", -refund],
+    [feeLabel, -fee],
+    [procLabel, -proc],
+    ["Label you paid", -label],
+    ["Packing", -pack],
+    ["Item cost", -cogs],
+    ["<strong>You keep</strong>", profit],
+  ];
+  $("breakdown").innerHTML = rows.map(([k,v]) =>
+    `<tr><td>${k}</td><td class="num ${v<0?"neg":""}">${money(v)}</td></tr>`).join("");
+
+  const pv = $("profit");
+  pv.textContent = money(profit);
+  pv.className = "v " + (profit < 0 ? "neg" : "pos");
+
+  const margin = (p + s) > 0 ? profit / (p + s) : 0;
+  $("extra").textContent = `Payout after fees: ${money(payout)} · margin on item + shipping: ${(margin*100).toFixed(1)}%` +
+    (cogs > 0 ? ` · ROI on item cost: ${((profit / cogs)*100).toFixed(0)}%` : "");
+
+  // break-even price (profit = 0) by scaling: solve P where profit=0 using the same rules
+  let lo = 0, hi = Math.max(50, p * 4 + 100);
+  for (let i = 0; i < 60; i++){
+    const mid = (lo + hi) / 2;
+    const f = feeFor(plat, mid, s, t);
+    const pr = procFor(plat, mid, s, t);
+    const pl = mid + s - f - pr - label - pack - cogs;
+    if (pl < 0) lo = mid; else hi = mid;
+  }
+  $("breakeven").textContent = money(hi);
+
+  const warn = $("warn");
+  if (profit < 0){
+    warn.style.display = "block";
+    warn.textContent = "This sale loses money once every cost is counted. That is exactly the number a payout screen hides.";
+  } else if (margin < 0.10 && p > 0){
+    warn.style.display = "block";
+    warn.textContent = "Thin margin: under 10% of item + shipping. One refund or a heavier label eats this sale.";
+  } else {
+    warn.style.display = "none";
+  }
+  if (note) { warn.style.display = "block"; warn.textContent = note; }
+}
+
+function feeFor(plat, p, s, t){
+  if (plat === "whatnot"){
+    const vert = $("vertical").value;
+    const rate = (WN_GRID[vert] || WN_GRID["Other"])[TIER_IDX[$("tier").value]];
+    return Math.min(p, 1500) * rate;
+  }
+  if (plat === "poshmark") return p < 15 ? 2.95 : p * 0.20;
+  const r = RATES[plat];
+  let f = bases(r.base, p, s, t) * r.rate + r.fixed;
+  if (plat === "ebay"){ const b = p + s + t; f = b * 0.136 + (b <= 10 ? 0.30 : 0.40); }
+  if (plat === "facebook") f = Math.max((p + s) * 0.10, 0.80);
+  return f;
+}
+function procFor(plat, p, s, t){
+  if (plat === "whatnot") return (p + s + t) * 0.029 + 0.30;
+  if (plat === "poshmark") return 0;
+  const r = RATES[plat];
+  if (plat === "etsy" && $("etsyBank").value === "us") return (p + s + t) * 0.03 + 0.25;
+  return bases(r.pbase, p, s, t) * r.prate + r.pfixed;
+}
+
+document.querySelectorAll("input,select").forEach(el => {
+  el.addEventListener("input", compute);
+  el.addEventListener("change", compute);
+});
+compute();
+</script>
+</body>
+</html>

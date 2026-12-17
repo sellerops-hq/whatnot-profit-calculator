@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Show Profit OS 2027 — profit tracker for Whatnot sellers</title>
+<meta name="description" content="A profit tracker for Whatnot live sellers: commission on the item price only, tiered 2026 rates, giveaways, lot costs and profit per live hour. Excel and Google Sheets.">
+<link rel="canonical" href="https://sellerops-hq.github.io/whatnot-profit-calculator/">
+<meta property="og:title" content="Live Show Profit OS 2027 — profit tracker for Whatnot sellers">
+<meta property="og:description" content="Know what a show actually made, after commission, processing, shipping, giveaways and inventory cost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sellerops-hq.github.io/whatnot-profit-calculator/">
+<meta property="og:image" content="https://sellerops-hq.github.io/whatnot-profit-calculator/same_sale.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#15181c; --body:#3d444d; --quiet:#6b7280; --line:#e3e7ec; --bg:#ffffff;
+    --wash:#f7f8fa; --teal:#0f766e; --teal-soft:#e6f4f1; --gold:#b45309; --gold-soft:#fdf3e3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:12px 0 16px;max-width:20ch}
+  h1 em{font-style:normal;color:var(--teal)}
+  h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
+  h3{font-size:17px;margin:0 0 6px}
+  p{margin:0 0 12px;color:var(--body)}
+  .lede{font-size:19px;color:var(--body);max-width:60ch}
+  .hero{padding:56px 0 44px}
+  .hero-grid{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+  .hero-copy{flex:1 1 400px}
+  .hero-art{flex:1 1 380px}
+  .hero-art img{width:100%;border:1px solid var(--line);border-radius:14px;display:block}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;
+    padding:14px 20px;border-radius:11px;font-size:16px}
+  .btn.teal{background:var(--teal)}
+  .btn.line{background:#fff;color:var(--ink);border:1px solid #cfd6df}
+  .btn small{display:block;font-weight:400;font-size:12px;opacity:.72;margin-top:2px}
+  .meta{font-size:13px;color:var(--quiet)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .chip{font-size:12.5px;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:5px 11px}
+  .nums{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+  .num{flex:1 1 220px;background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .num .k{font-size:13px;color:var(--quiet);margin-bottom:6px}
+  .num .v{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .num .n{font-size:13px;color:var(--body);margin-top:6px}
+  .num.gold{background:var(--gold-soft);border-color:#f3d6a8}
+  .num.gold .v{color:var(--gold)}
+  .num.teal{background:var(--teal-soft);border-color:#bfe0da}
+  .num.teal .v{color:var(--teal)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+  th,td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--quiet)}
+  td.sheet{font-weight:700;width:170px;white-space:nowrap}
+  .shot{border:1px solid var(--line);border-radius:14px;display:block;width:100%;margin-top:18px}
+  .two{display:flex;gap:32px;flex-wrap:wrap}
+  .two > div{flex:1 1 360px}
+  .price-card{background:var(--wash);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:14px}
+  .price{font-size:40px;font-weight:700;letter-spacing:-.02em}
+  .price s{font-size:18px;color:var(--quiet);font-weight:400;margin-left:8px}
+  ul.checks{list-style:none;padding:0;margin:14px 0 0}
+  ul.checks li{padding:6px 0 6px 26px;position:relative;color:var(--body);font-size:15.5px}
+  ul.checks li:before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:3px;
+    background:var(--teal);opacity:.85}
+  ul.cross li:before{background:#c9d0d8}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{font-weight:600;cursor:pointer;font-size:16.5px}
+  details p{font-size:15.5px;margin:10px 0 0}
+  footer{padding:36px 0 60px;font-size:13px;color:var(--quiet)}
+  footer ul{padding-left:18px;margin:8px 0}
+  footer li{margin-bottom:4px}
+  .note{font-size:13px;color:var(--quiet);margin-top:10px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);
+    border-radius:999px;padding:4px 10px;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">For Whatnot sellers · Excel &amp; Google Sheets</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>A payout tells you what arrived. <em>Not what you made.</em></h1>
+        <p class="lede">Live Show Profit OS 2027 tracks commission, processing, the labels you paid, the giveaways
+          you gave and what the inventory cost — so a show ends with one honest number: what you kept per live hour.</p>
+        <div class="cta-row">
+          <a class="btn teal" href="calculator.html">Open the free calculator<small>One sale, checked properly · no signup</small></a>
+          <a class="btn line" id="buyBtn" href="#buy">Get the full tracker<small>$9.99 · Excel + Google Sheets</small></a>
+        </div>
+        <div class="chips">
+          <span class="chip">Fee rates checked 18 Dec 2026</span>
+          <span class="chip">Whatnot tiered rates since 21 Sep 2026</span>
+          <span class="chip">No macros, no subscription</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="same_sale.png" alt="The same $45 sale across six marketplaces, each leaving a different profit">
+        <p class="note">The same $45 sale, six platforms, six different answers. Real numbers from the fee table.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three numbers nobody keeps track of</h2>
+    <p>Every live seller knows their gross. Almost nobody knows these three, and they decide whether the hours were worth it.</p>
+    <div class="nums">
+      <div class="num gold">
+        <div class="k">Giveaways</div>
+        <div class="v">$0.00</div>
+        <div class="n">The sale price of a giveaway. The prize and the label you paid are real money, and they are missing from almost every tracker.</div>
+      </div>
+      <div class="num">
+        <div class="k">Lot cost per unit</div>
+        <div class="v">?</div>
+        <div class="n">A case cost is not an item cost. Until it is split, every profit number for stock sold from that case is a guess.</div>
+      </div>
+      <div class="num teal">
+        <div class="k">Profit per live hour</div>
+        <div class="v">/hr</div>
+        <div class="n">Gross tells you how busy you were. This tells you whether to run that format again.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Most spreadsheets use the wrong fee</h2>
+    <p>Whatnot charges commission on the <strong>item price only</strong>. Payment processing runs on the <strong>whole order</strong>,
+      shipping and tax included. And since 21 September 2026 the commission rate drops as your sales grow, tier by tier.
+      A sheet that multiplies the order total by a flat 8% is wrong on nearly every sale — usually in your favour, which is worse.</p>
+    <img class="shot" src="fee_anatomy.png" alt="Where a $45 Whatnot sale goes: commission, processing, label, cost and what the seller keeps">
+    <p class="note">Whatnot: 8% of the item price (Standard tier) + 2.9% + $0.30 on the whole order. Rates checked 18 Dec 2026.</p>
+  </section>
+
+  <section>
+    <h2>What is inside the workbook</h2>
+    <table>
+      <tr><th>Sheet</th><th>What it answers</th></tr>
+      <tr><td class="sheet">SETTINGS</td><td>Fee rules for six platforms, each with its source and the date it was checked — plus your Whatnot tier, tax reserve and targets.</td></tr>
+      <tr><td class="sheet">SHOWS</td><td>One row per show: hours live, hours packing, giveaways, real profit, profit per live hour.</td></tr>
+      <tr><td class="sheet">SALES</td><td>One row per order: commission, processing, payout, profit, margin, ROI.</td></tr>
+      <tr><td class="sheet">INVENTORY</td><td>SKU, source, cost, quantity left, days held, stock value.</td></tr>
+      <tr><td class="sheet">LOTS</td><td>Cases and collections: cost per unit, break-even, how much is recovered.</td></tr>
+      <tr><td class="sheet">DASHBOARD</td><td>Totals, by platform, by month, by show.</td></tr>
+      <tr><td class="sheet">PRICING</td><td>The price you need for the profit you want, per platform.</td></tr>
+      <tr><td class="sheet">TAX 1099-K</td><td>Gross next to real profit, plus a reserve estimate.</td></tr>
+    </table>
+    <img class="shot" src="dashboard.png" alt="Dashboard with gross sales, fees, cost of goods, giveaways and net profit">
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <h2>Also in the box</h2>
+        <ul class="checks">
+          <li>A 3-page quick start guide (PDF)</li>
+          <li>26 copy-paste AI prompts for titles, descriptions, show rundowns, buyer replies and monthly reviews (PDF + TXT)</li>
+          <li>A worked sample show on every sheet, so you see a full month before you type your own</li>
+          <li>Free updates when a platform changes a fee</li>
+          <li>Opens in Excel, Google Sheets, Numbers and LibreOffice — no macros</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What it does not do</h2>
+        <ul class="checks cross">
+          <li>It does not connect to Whatnot or import sales automatically — you type one row per order, about 30 seconds a sale</li>
+          <li>It is not tax advice: a 1099-K reports gross payments, not profit, and the reserve % is your own estimate</li>
+          <li>It does not promise a number of sales — nobody can, and anyone who does is selling you something else</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <div class="badge">LAUNCH</div>
+    <h2>Price</h2>
+    <div class="price-card">
+      <div class="price">$9.99 <s>$12.99</s></div>
+      <p class="meta">One-time. No subscription. Instant download: workbook + guide + prompt pack.</p>
+      <ul class="checks">
+        <li>The 8-sheet workbook (.xlsx)</li>
+        <li>Quick start guide and AI prompt pack</li>
+        <li>The free single-show calculator, included as a thank-you</li>
+        <li>Fee table updates at no cost when a platform changes a rate</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn teal" id="buyBtn2" href="#buy">Buy the tracker<small>Secure checkout on Etsy</small></a>
+        <a class="btn line" href="calculator.html">Try the free calculator first</a>
+      </div>
+      <p class="note" id="buyNote">Store link is being connected — the free calculator above works right now.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details>
+      <summary>Which platforms does the fee table cover?</summary>
+      <p>Whatnot (with the US tier grid, Standard to Tier 6), eBay, Poshmark, Mercari, Depop, Etsy and Vinted, plus a row for your own
+        platform. Every rate is editable and carries its source and the date it was checked. Vinted and Facebook Marketplace are
+        marked as unconfirmed, because their fee pages were not checked when this version shipped.</p>
+    </details>
+    <details>
+      <summary>Will it work in Google Sheets?</summary>
+      <p>Upload the .xlsx to Google Drive and open it with Google Sheets. Formulas, dropdowns and conditional formatting carry over.
+        Excel, Numbers and LibreOffice open it directly. There are no macros, so nothing is blocked on upload.</p>
+    </details>
+    <details>
+      <summary>I sell in the UK, Canada or the EU. Is it still useful?</summary>
+      <p>The structure is the same, but the default rates are US. Every rate is one editable cell with a source next to it, and the
+        quick start guide shows which cell to change. If a market's numbers are missing, tell me and the table gets fixed — buyers
+        get the update free.</p>
+    </details>
+    <details>
+      <summary>Why should I trust the fee numbers?</summary>
+      <p>Each rate was read from the platform's own page on 18 December 2026 and the URL sits in the workbook next to it. That date is
+        on the page and in the file, so you can see how current it is before you trust it.</p>
+    </details>
+    <details>
+      <summary>Is a spreadsheet really enough?</summary>
+      <p>For one to three shows a week, yes. The limits arrive when you want automatic imports, crosslisting removal or live payout
+        reconciliation — that is software territory, and it costs a monthly fee. This file's job is to tell you what a show made,
+        if you will enter what it cost.</p>
+    </details>
+  </section>
+
+  <footer>
+    <strong>Fee sources</strong> — checked 18 December 2026
+    <ul>
+      <li>Whatnot: help.whatnot.com/hc/en-us/articles/4847069165965 (updated 9 Dec 2026) — tiered commission on GMV from 21 Sep 2026; processing 2.9% + $0.30 per order on the full order.</li>
+      <li>eBay: ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364 — 13.6% for most categories, $0.30 per order at $10 or less, $0.40 above.</li>
+      <li>Poshmark: poshmark.com/posh_guide/get_started_on_poshmark — flat $2.95 below $15, 20% at $15 and above.</li>
+      <li>Mercari: mercari.com/us/help_center/article/169 (updated 23 Oct 2026) — 10% selling fee on item + buyer-paid shipping.</li>
+      <li>Depop: depophelp.zendesk.com/hc/en-gb/articles/360001791127 — no US selling fee; 3.3% + $0.45 processing.</li>
+      <li>Etsy: help.etsy.com/hc/en-us/articles/115014483627 and 115015628847 — $0.20 listing, 6.5% transaction, processing by country.</li>
+    </ul>
+    Not affiliated with Whatnot, eBay, Poshmark, Mercari, Depop or Etsy. Platform names are used to describe where the fees come from.
+  </footer>
+</div>
+
+<script>
+  // Paste the Etsy or Gumroad product URL here when the listing is live; the buttons then go straight to checkout.
+  const STORE_URL = "";
+  if (STORE_URL) {
+    ["buyBtn", "buyBtn2"].forEach(id => {
+      const el = document.getElementById(id);
+      el.href = STORE_URL;
+      el.classList.add("teal");
+    });
+    document.getElementById("buyNote").textContent = "Secure checkout. Instant download after payment.";
+  }
+</script>
+</body>
+</html>
