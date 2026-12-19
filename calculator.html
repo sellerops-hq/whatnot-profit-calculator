@@ -1,219 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whatnot &amp; Reseller Fee Calculator — what you actually keep</title>
 <meta name="description" content="Free fee and profit calculator for Whatnot live sellers, eBay, Poshmark, Mercari, Depop and Etsy. 2026 fee rates, checked 18 December 2026.">
-<style>
-  :root{
-    --ink:#15181c; --body:#3d444d; --quiet:#6b7280; --line:#e3e7ec;
-    --bg:#f7f8fa; --card:#ffffff; --teal:#0f766e; --teal-soft:#e6f4f1;
-    --gold:#b45309; --gold-soft:#fdf3e3; --red:#b91c1c; --green:#15803d;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
-  header{margin-bottom:22px}
-  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
-  h1{font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.02em}
-  h1 span{color:var(--teal)}
-  .lede{color:var(--body);margin:0;max-width:58ch}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px;
-    box-shadow:0 1px 2px rgba(16,24,40,.04)}
-  .row{display:flex;gap:12px;flex-wrap:wrap}
-  .row > div{flex:1 1 220px;min-width:0}
-  label{display:block;font-size:13px;font-weight:600;color:var(--body);margin-bottom:5px}
-  input,select{width:100%;padding:11px 12px;border:1px solid #cfd6df;border-radius:10px;font-size:16px;
-    background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
-  input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
-  .hint{font-size:12px;color:var(--quiet);margin-top:5px}
-  .out{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-  .big{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0}
-  .big .k{font-size:14px;color:var(--body)}
-  .big .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
-  .big .v.neg{color:var(--red)}
-  .big .v.pos{color:var(--green)}
-  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
-  th,td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-  th{font-weight:600;color:var(--quiet);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  td.num,th.num{text-align:right}
-  .neg{color:var(--red)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .chip{font-size:12px;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:4px 10px}
-  .warn{display:none;background:var(--gold-soft);border:1px solid #f3d6a8;color:#7c4a03;border-radius:12px;
-    padding:12px 14px;font-size:14px;margin-top:14px}
-  .cta{margin-top:22px;background:var(--ink);color:#fff;border-radius:16px;padding:22px}
-  .cta h2{margin:0 0 6px;font-size:18px;color:#fff}
-  .cta p{margin:0 0 14px;color:#c9d1d9;font-size:14px}
-  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;
-    padding:12px 18px;border-radius:10px;font-size:15px}
-  .btn.ghost{background:transparent;border:1px solid #3d4650;color:#e6edf3;margin-left:8px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
-  summary{font-weight:600;cursor:pointer;font-size:15px}
-  details p{color:var(--body);font-size:14px;margin:10px 0 0}
-  footer{margin-top:28px;font-size:12px;color:var(--quiet);line-height:1.6}
-  footer a{color:var(--quiet)}
-  .src{margin-top:10px}
-  .src li{margin-bottom:4px}
-</style>
+<meta name="theme-color" content="#06070c">
+<link rel="canonical" href="https://sellerops-hq.github.io/whatnot-profit-calculator/calculator.html">
+<script>try{var __t=localStorage.getItem("sellerops-theme");if(__t)document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="kicker">Free tool · no signup</div>
-    <h1>What does a sale actually leave you? <span>Fees, shipping, cost — in one number.</span></h1>
-    <p class="lede">Built for Whatnot live sellers who also list on eBay, Poshmark, Mercari, Depop or Etsy.
-      2026 fee rates, including Whatnot's tiered commission that started 21 September 2026.</p>
-    <div class="chips">
-      <span class="chip">Rates checked 18 Dec 2026</span>
-      <span class="chip">Works on your phone</span>
-      <span class="chip">Nothing saved, nothing sent</span>
+
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-vignette"></div>
+  <div class="theme-flash" id="themeFlash"></div>
+</div>
+
+<div class="shell">
+
+  <header class="topbar glass">
+    <a class="brand" href="index.html"><span class="brand-mark">◈</span> SellerOps<em>HQ</em></a>
+    <nav class="tabs" role="tablist" aria-label="Calculator views">
+      <span class="tab-glider" role="presentation" aria-hidden="true"></span>
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="calc">Live Calculator</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="analytics">Fee &amp; Margin Analytics</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pricing">Target Pricing</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pro">Pro OS</button>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Color theme">
+      <button class="theme-dot is-active" type="button" data-theme-set="aurora" title="Aurora" aria-label="Aurora theme" aria-pressed="true"></button>
+      <button class="theme-dot" type="button" data-theme-set="emerald" title="Emerald" aria-label="Emerald theme" aria-pressed="false"></button>
+      <button class="theme-dot" type="button" data-theme-set="sunset" title="Sunset" aria-label="Sunset theme" aria-pressed="false"></button>
+      <button class="theme-dot" type="button" data-theme-set="cyber" title="Cyber" aria-label="Cyber theme" aria-pressed="false"></button>
+      <button class="theme-dot" type="button" data-theme-set="obsidian" title="Obsidian" aria-label="Obsidian theme" aria-pressed="false"></button>
     </div>
   </header>
 
-  <div class="card">
-    <div class="row">
-      <div>
-        <label for="platform">Where it sold</label>
-        <select id="platform">
-          <option value="whatnot">Whatnot</option>
-          <option value="ebay">eBay</option>
-          <option value="poshmark">Poshmark</option>
-          <option value="mercari">Mercari</option>
-          <option value="depop">Depop</option>
-          <option value="etsy">Etsy</option>
-          <option value="vinted">Vinted</option>
-          <option value="facebook">Facebook Marketplace</option>
-        </select>
-      </div>
-      <div id="wnTierWrap">
-        <label for="tier">Your Whatnot tier (4-week period)</label>
-        <select id="tier">
-          <option value="Std" selected>Standard (up to $14,999)</option>
-          <option value="T1">Tier 1 ($15,000–$34,999)</option>
-          <option value="T2">Tier 2 ($35,000–$49,999)</option>
-          <option value="T3">Tier 3 ($50,000–$99,999)</option>
-          <option value="T4">Tier 4 ($100,000–$249,999)</option>
-          <option value="T5">Tier 5 ($250,000–$499,999)</option>
-          <option value="T6">Tier 6 ($500,000+)</option>
-        </select>
-      </div>
-      <div id="wnVertWrap">
-        <label for="vertical">Whatnot category</label>
-        <select id="vertical">
-          <option value="Sports">Sports</option>
-          <option value="TCG">TCG</option>
-          <option value="Fashion">Fashion</option>
-          <option value="Other Collectibles">Other collectibles</option>
-          <option value="Coins">Coins</option>
-          <option value="Other" selected>Other / mixed</option>
-        </select>
-      </div>
+  <section class="hero">
+    <div class="kicker" data-rise><span class="pulse-dot"></span> Free tool · no signup</div>
+    <h1 data-rise>What does a sale actually leave you? <span class="grad">Fees, shipping, cost — in one number.</span></h1>
+    <p class="lede" data-rise>Built for Whatnot live sellers who also list on eBay, Poshmark, Mercari, Depop or Etsy.
+      2026 fee rates, including Whatnot's tiered commission that started 21 September 2026.</p>
+    <div class="chips" data-rise>
+      <span class="chip"><i></i>Rates checked 18 Dec 2026</span>
+      <span class="chip"><i></i>Works on your phone</span>
+      <span class="chip"><i></i>Nothing saved, nothing sent</span>
     </div>
+  </section>
 
-    <div class="row" style="margin-top:12px">
-      <div>
-        <label for="price">Item price ($)</label>
-        <input id="price" type="number" inputmode="decimal" value="45" min="0" step="0.01">
-      </div>
-      <div>
-        <label for="ship">Buyer-paid shipping ($)</label>
-        <input id="ship" type="number" inputmode="decimal" value="4.85" min="0" step="0.01">
-        <div class="hint">What the buyer was charged</div>
-      </div>
-      <div>
-        <label for="tax">Sales tax the buyer paid ($)</label>
-        <input id="tax" type="number" inputmode="decimal" value="3.15" min="0" step="0.01">
-        <div class="hint">Fee basis on eBay, Depop, Etsy</div>
-      </div>
-    </div>
+  <section class="stage" id="stage" data-tab="calc">
 
-    <div class="row" style="margin-top:12px">
-      <div>
-        <label for="label">Label you paid ($)</label>
-        <input id="label" type="number" inputmode="decimal" value="5.50" min="0" step="0.01">
-        <div class="hint">0 on Poshmark — the buyer pays it</div>
+    <!-- ============ LIVE CALCULATOR · INPUTS ============ -->
+    <article class="card glass" id="cardInputs" data-tabs="calc">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span> Live Inputs</div>
+        <span class="card-sub">One sale · every cost</span>
       </div>
-      <div>
-        <label for="pack">Packing / supplies ($)</label>
-        <input id="pack" type="number" inputmode="decimal" value="0.35" min="0" step="0.01">
-      </div>
-      <div>
-        <label for="cogs">What the item cost you ($)</label>
-        <input id="cogs" type="number" inputmode="decimal" value="20" min="0" step="0.01">
-        <div class="hint">For a lot: the cost per unit</div>
-      </div>
-    </div>
 
-    <div class="row" style="margin-top:12px">
-      <div>
-        <label for="tip">Tip you got ($)</label>
-        <input id="tip" type="number" inputmode="decimal" value="0" min="0" step="0.01">
+      <div class="row row-platform">
+        <div class="field">
+          <label for="platform">Where it sold</label>
+          <select id="platform">
+            <option value="whatnot">Whatnot</option>
+            <option value="ebay">eBay</option>
+            <option value="poshmark">Poshmark</option>
+            <option value="mercari">Mercari</option>
+            <option value="depop">Depop</option>
+            <option value="etsy">Etsy</option>
+            <option value="vinted">Vinted</option>
+            <option value="facebook">Facebook Marketplace</option>
+          </select>
+        </div>
+        <div class="field" id="wnTierWrap">
+          <label for="tier">Your Whatnot tier (4-week period)</label>
+          <select id="tier">
+            <option value="Std" selected>Standard (up to $14,999)</option>
+            <option value="T1">Tier 1 ($15,000–$34,999)</option>
+            <option value="T2">Tier 2 ($35,000–$49,999)</option>
+            <option value="T3">Tier 3 ($50,000–$99,999)</option>
+            <option value="T4">Tier 4 ($100,000–$249,999)</option>
+            <option value="T5">Tier 5 ($250,000–$499,999)</option>
+            <option value="T6">Tier 6 ($500,000+)</option>
+          </select>
+        </div>
+        <div class="field" id="wnVertWrap">
+          <label for="vertical">Whatnot category</label>
+          <select id="vertical">
+            <option value="Sports">Sports</option>
+            <option value="TCG">TCG</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Other Collectibles">Other collectibles</option>
+            <option value="Coins">Coins</option>
+            <option value="Other" selected>Other / mixed</option>
+          </select>
+        </div>
       </div>
-      <div>
-        <label for="refund">Refund you gave ($)</label>
-        <input id="refund" type="number" inputmode="decimal" value="0" min="0" step="0.01">
-      </div>
-      <div id="etsyWrap" style="visibility:hidden">
-        <label>Etsy bank account</label>
-        <select id="etsyBank">
-          <option value="kr" selected>Korea (6.5% + $0.30)</option>
-          <option value="us">United States (3% + $0.25)</option>
-        </select>
-      </div>
-    </div>
 
-    <div class="warn" id="warn"></div>
-
-    <div class="out">
-      <div class="big">
-        <span class="k">You keep, after every cost</span>
-        <span class="v" id="profit">$0.00</span>
+      <div class="row">
+        <div class="field">
+          <label for="price">Item price ($)</label>
+          <input id="price" type="number" inputmode="decimal" value="45" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label for="ship">Buyer-paid shipping ($)</label>
+          <input id="ship" type="number" inputmode="decimal" value="4.85" min="0" step="0.01">
+          <div class="hint">What the buyer was charged</div>
+        </div>
+        <div class="field">
+          <label for="tax">Sales tax the buyer paid ($)</label>
+          <input id="tax" type="number" inputmode="decimal" value="3.15" min="0" step="0.01">
+          <div class="hint">Fee basis on eBay, Depop, Etsy</div>
+        </div>
       </div>
-      <table>
+
+      <div class="row">
+        <div class="field">
+          <label for="label">Label you paid ($)</label>
+          <input id="label" type="number" inputmode="decimal" value="5.50" min="0" step="0.01">
+          <div class="hint">0 on Poshmark — the buyer pays it</div>
+        </div>
+        <div class="field">
+          <label for="pack">Packing / supplies ($)</label>
+          <input id="pack" type="number" inputmode="decimal" value="0.35" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label for="cogs">What the item cost you ($)</label>
+          <input id="cogs" type="number" inputmode="decimal" value="20" min="0" step="0.01">
+          <div class="hint">For a lot: the cost per unit</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="tip">Tip you got ($)</label>
+          <input id="tip" type="number" inputmode="decimal" value="0" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label for="refund">Refund you gave ($)</label>
+          <input id="refund" type="number" inputmode="decimal" value="0" min="0" step="0.01">
+        </div>
+        <div class="field" id="etsyWrap" style="visibility:hidden">
+          <label for="etsyBank">Etsy bank account</label>
+          <select id="etsyBank">
+            <option value="kr" selected>Korea (6.5% + $0.30)</option>
+            <option value="us">United States (3% + $0.25)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="warn" id="warn"></div>
+    </article>
+
+    <!-- ============ LIVE RESULT (calc + analytics) ============ -->
+    <article class="card glass" id="cardResult" data-tabs="calc analytics">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span> Live Result</div>
+        <span class="card-sub" id="resultPlatformTag">Whatnot · Standard · Other / mixed</span>
+      </div>
+
+      <div class="result-top">
+        <div>
+          <div class="result-label">You keep, after every cost</div>
+          <div class="result-value pos" id="profit">$0.00</div>
+        </div>
+        <div class="result-badge" id="marginBadge">— margin</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">Payout after fees</div><div class="v" id="kpiPayout">$0.00</div></div>
+        <div class="kpi"><div class="k">Margin on item + ship</div><div class="v" id="kpiMargin">0.0%</div></div>
+        <div class="kpi"><div class="k">ROI on item cost</div><div class="v" id="kpiRoi">—</div></div>
+      </div>
+
+      <div class="donut-wrap">
+        <div class="donut" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <circle class="track" cx="80" cy="80" r="64"></circle>
+            <circle class="seg" id="segProfit" cx="80" cy="80" r="64" stroke="var(--c-profit)"></circle>
+            <circle class="seg" id="segFee" cx="80" cy="80" r="64" stroke="var(--c-fee)"></circle>
+            <circle class="seg" id="segProc" cx="80" cy="80" r="64" stroke="var(--c-proc)"></circle>
+            <circle class="seg" id="segLabel" cx="80" cy="80" r="64" stroke="var(--c-label)"></circle>
+            <circle class="seg" id="segPack" cx="80" cy="80" r="64" stroke="var(--c-pack)"></circle>
+            <circle class="seg" id="segCogs" cx="80" cy="80" r="64" stroke="var(--c-cogs)"></circle>
+          </svg>
+          <div class="donut-center"><strong id="donutCenter">$0.00</strong><span>kept</span></div>
+        </div>
+        <div class="legend" id="legend">
+          <div class="legend-row"><i style="background:var(--c-profit)"></i><span class="lbl">Profit you keep</span><span class="amt" id="legProfit">$0.00</span><span class="pct" id="pctProfit">0%</span></div>
+          <div class="legend-row"><i style="background:var(--c-fee)"></i><span class="lbl">Marketplace fee</span><span class="amt" id="legFee">$0.00</span><span class="pct" id="pctFee">0%</span></div>
+          <div class="legend-row"><i style="background:var(--c-proc)"></i><span class="lbl">Payment processing</span><span class="amt" id="legProc">$0.00</span><span class="pct" id="pctProc">0%</span></div>
+          <div class="legend-row"><i style="background:var(--c-label)"></i><span class="lbl">Shipping label</span><span class="amt" id="legLabel">$0.00</span><span class="pct" id="pctLabel">0%</span></div>
+          <div class="legend-row"><i style="background:var(--c-pack)"></i><span class="lbl">Packing</span><span class="amt" id="legPack">$0.00</span><span class="pct" id="pctPack">0%</span></div>
+          <div class="legend-row"><i style="background:var(--c-cogs)"></i><span class="lbl">Item cost</span><span class="amt" id="legCogs">$0.00</span><span class="pct" id="pctCogs">0%</span></div>
+        </div>
+      </div>
+
+      <table class="break">
         <thead><tr><th>Line</th><th class="num">$</th></tr></thead>
         <tbody id="breakdown"></tbody>
       </table>
-      <div class="big" style="padding-top:14px">
+
+      <div class="breakeven">
         <span class="k">Break-even price on this platform</span>
-        <span class="v" id="breakeven" style="font-size:20px">$0.00</span>
+        <span class="v" id="breakeven">$0.00</span>
       </div>
       <p class="hint" id="extra"></p>
-    </div>
-  </div>
+    </article>
 
-  <div class="cta">
-    <h2>One sale is easy. A whole show is not.</h2>
-    <p>Giveaways, a half-sold case, refunds that land on Tuesday, four shows a month — that is where the money hides.
-       The full tracker keeps all of it in one Excel / Google Sheets file.</p>
-    <a class="btn" href="https://selleropshq.gumroad.com/l/liveshow-profit-os-2027">Get the full tracker · $9.99</a>
-    <a class="btn ghost" href="index.html#buy">What is in the full tracker</a>
-    <a class="btn ghost" href="FREE_Whatnot_Show_Profit_Calculator.xlsx" download>Download this sheet (xlsx)</a>
-  </div>
+    <!-- ============ FEE & MARGIN ANALYTICS ============ -->
+    <article class="card glass is-hidden" id="cardCompare" data-tabs="analytics">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span> Same sale, every platform</div>
+        <span class="card-sub">Net profit after every cost</span>
+      </div>
+      <div class="compare-list" id="compareList"></div>
+      <p class="hint" id="compareNote"></p>
+    </article>
 
-  <div id="whats-inside">
-    <details open>
-      <summary>Why a payout screen is not enough</summary>
-      <p>A payout tells you what arrived. It does not know what the item cost, what you paid to ship it, or what you gave away.
-         Most spreadsheets then charge commission on the whole order — Whatnot charges it on the item price only, and since
-         21 Sep 2026 your rate drops as your sales grow. Both details change the answer.</p>
-    </details>
-    <details>
-      <summary>What the fee numbers here are based on</summary>
-      <p>Every rate on this page was checked on 18 December 2026 against the platform's own fee page. That date matters:
-         Whatnot's tiered commission began 21 Sep 2026, Depop's US selling fee is now zero, and Mercari has charged a flat
-         10% selling fee since 6 Jan 2025.</p>
-    </details>
-    <details>
-      <summary>What this calculator does not do</summary>
-      <p>It does not track inventory, shows or giveaways across time, and it is not tax advice. It is one sale, checked properly.</p>
-    </details>
-  </div>
+    <!-- ============ TARGET PRICING ============ -->
+    <article class="card glass is-hidden" id="cardPricing" data-tabs="pricing">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span> Target Pricing</div>
+        <span class="card-sub">Same fee rules · solved backwards</span>
+      </div>
+      <p class="card-lead">Tell it what you want to keep, and it solves the item price each platform needs — using the same inputs as the Live Calculator tab.</p>
+      <div class="pricing-controls">
+        <div class="seg" role="group" aria-label="Target mode">
+          <button type="button" class="is-active" data-mode="profit">Profit per sale ($)</button>
+          <button type="button" data-mode="margin">Margin on item + ship (%)</button>
+        </div>
+        <div class="field target-field">
+          <label for="targetVal" id="targetLabel">Want to keep per sale ($)</label>
+          <input id="targetVal" type="number" inputmode="decimal" value="12" min="0" step="0.5">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="target-table">
+          <thead>
+            <tr><th>Platform</th><th>Break-even</th><th>Price you need</th><th>You keep at that price</th><th>Margin</th></tr>
+          </thead>
+          <tbody id="targetBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="targetNote"></p>
+    </article>
 
-  <footer>
+    <!-- ============ PRO OS · CTA ============ -->
+    <article class="card glass cta-card is-hidden" id="cardCta" data-tabs="pro">
+      <div class="cta cta-inner">
+        <div class="cta-kicker">Live Show Profit OS 2027 · $9.99</div>
+        <h2 class="cta-title">One sale is easy. A whole show is not.</h2>
+        <p>Giveaways, a half-sold case, refunds that land on Tuesday, four shows a month — that is where the money hides.
+           The full tracker keeps all of it in one Excel / Google Sheets file.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://selleropshq.gumroad.com/l/liveshow-profit-os-2027">Get the full tracker · $9.99</a>
+          <a class="btn btn-ghost" href="index.html#buy">What is in the full tracker</a>
+          <a class="btn btn-ghost" href="FREE_Whatnot_Show_Profit_Calculator.xlsx" download>Download this sheet (xlsx)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ============ PRO OS · DETAILS ============ -->
+    <article class="card glass is-hidden" id="cardDetails" data-tabs="pro">
+      <div class="card-head">
+        <div class="card-title"><span class="dot"></span> Good to know</div>
+        <span class="card-sub">How this calculator thinks</span>
+      </div>
+      <div id="whats-inside">
+        <details class="qa" open>
+          <summary>Why a payout screen is not enough</summary>
+          <div class="qa-body"><p>A payout tells you what arrived. It does not know what the item cost, what you paid to ship it, or what you gave away.
+             Most spreadsheets then charge commission on the whole order — Whatnot charges it on the item price only, and since
+             21 Sep 2026 your rate drops as your sales grow. Both details change the answer.</p></div>
+        </details>
+        <details class="qa">
+          <summary>What the fee numbers here are based on</summary>
+          <div class="qa-body"><p>Every rate on this page was checked on 18 December 2026 against the platform's own fee page. That date matters:
+             Whatnot's tiered commission began 21 Sep 2026, Depop's US selling fee is now zero, and Mercari has charged a flat
+             10% selling fee since 6 Jan 2025.</p></div>
+        </details>
+        <details class="qa">
+          <summary>What this calculator does not do</summary>
+          <div class="qa-body"><p>It does not track inventory, shows or giveaways across time, and it is not tax advice. It is one sale, checked properly.</p></div>
+        </details>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="glass">
     <strong>Fee sources</strong> (checked 18 Dec 2026)
     <ul class="src">
       <li>Whatnot — help.whatnot.com/hc/en-us/articles/4847069165965 (updated 9 Dec 2026): tiered commission on GMV, payment processing 2.9% + $0.30 per order on the full order value.</li>
@@ -227,6 +312,9 @@
   </footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="glass.js"></script>
 <script>
 const RATES = {
   // fee% on base, fixed, base code (1=item, 2=item+ship, 3=item+ship+tax), proc%, proc fixed, proc base
@@ -247,6 +335,9 @@ const WN_GRID = {
   Other:[.08,.07,.065,.055,.04,.04,.04],
 };
 const TIER_IDX = {Std:0,T1:1,T2:2,T3:3,T4:4,T5:5,T6:6};
+const PLATFORMS = ["whatnot","ebay","poshmark","mercari","depop","etsy","vinted","facebook"];
+const PLAT_LABEL = {whatnot:"Whatnot", ebay:"eBay", poshmark:"Poshmark", mercari:"Mercari", depop:"Depop", etsy:"Etsy", vinted:"Vinted", facebook:"Facebook"};
+const PLAT_BADGE = {whatnot:"WN", ebay:"EB", poshmark:"PM", mercari:"MC", depop:"DP", etsy:"ET", vinted:"VT", facebook:"FB"};
 
 const $ = id => document.getElementById(id);
 const num = id => Math.max(0, parseFloat($(id).value) || 0);
@@ -255,6 +346,166 @@ const money = v => (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2);
 function bases(code, p, s, t){
   return code === 1 ? p : code === 2 ? p + s : p + s + t;
 }
+
+function feeFor(plat, p, s, t){
+  if (plat === "whatnot"){
+    const vert = $("vertical").value;
+    const rate = (WN_GRID[vert] || WN_GRID["Other"])[TIER_IDX[$("tier").value]];
+    return Math.min(p, 1500) * rate;
+  }
+  if (plat === "poshmark") return p < 15 ? 2.95 : p * 0.20;
+  const r = RATES[plat];
+  let f = bases(r.base, p, s, t) * r.rate + r.fixed;
+  if (plat === "ebay"){ const b = p + s + t; f = b * 0.136 + (b <= 10 ? 0.30 : 0.40); }
+  if (plat === "facebook") f = Math.max((p + s) * 0.10, 0.80);
+  return f;
+}
+function procFor(plat, p, s, t){
+  if (plat === "whatnot") return (p + s + t) * 0.029 + 0.30;
+  if (plat === "poshmark") return 0;
+  const r = RATES[plat];
+  if (plat === "etsy" && $("etsyBank").value === "us") return (p + s + t) * 0.03 + 0.25;
+  return bases(r.pbase, p, s, t) * r.prate + r.pfixed;
+}
+
+/* Same rules as compute(), for any platform. */
+function evaluate(plat, v){
+  const fee = feeFor(plat, v.p, v.s, v.t);
+  const proc = procFor(plat, v.p, v.s, v.t);
+  const revenue = v.p + v.s + v.tip - v.refund;
+  const payout = revenue - fee - proc;
+  const profit = payout - v.label - v.pack - v.cogs;
+  const margin = (v.p + v.s) > 0 ? profit / (v.p + v.s) : 0;
+  return {fee, proc, revenue, payout, profit, margin};
+}
+
+/* ---------- Donut chart ---------- */
+const DONUT_R = 64, DONUT_C = 2 * Math.PI * DONUT_R, DONUT_GAP = 3;
+function setSeg(id, startPx, rawPx){
+  const el = $(id);
+  if (!el) return;
+  if (rawPx <= 0.01){ el.style.opacity = "0"; return; }
+  const draw = rawPx > DONUT_GAP * 2 ? rawPx - DONUT_GAP : rawPx;
+  const shift = rawPx > DONUT_GAP * 2 ? DONUT_GAP / 2 : 0;
+  el.style.opacity = "1";
+  el.style.strokeDasharray = `${draw} ${DONUT_C - draw}`;
+  el.style.strokeDashoffset = `${-(startPx + shift)}`;
+}
+function updateDonut(d){
+  const out = d.fee + d.proc + d.label + d.pack + d.cogs;
+  const profitPos = Math.max(d.profit, 0);
+  const total = Math.max(out + profitPos, 1e-6);
+  const items = [
+    ["segProfit", profitPos, "legProfit", "pctProfit"],
+    ["segFee", d.fee, "legFee", "pctFee"],
+    ["segProc", d.proc, "legProc", "pctProc"],
+    ["segLabel", d.label, "legLabel", "pctLabel"],
+    ["segPack", d.pack, "legPack", "pctPack"],
+    ["segCogs", d.cogs, "legCogs", "pctCogs"],
+  ];
+  let cursor = 0;
+  items.forEach(([segId, val, legId, pctId]) => {
+    const raw = (val / total) * DONUT_C;
+    setSeg(segId, cursor, raw);
+    cursor += raw;
+    const legEl = $(legId);
+    legEl.textContent = money(segId === "segProfit" ? d.profit : val);
+    $(pctId).textContent = Math.round((val / total) * 100) + "%";
+    const row = legEl.closest(".legend-row");
+    if (row) row.classList.toggle("is-zero", val <= 0.004);
+  });
+  const center = $("donutCenter");
+  center.textContent = money(d.profit);
+  center.className = d.profit < 0 ? "neg-text" : "";
+}
+
+/* ---------- Platform comparison ---------- */
+function buildCompare(){
+  $("compareList").innerHTML = PLATFORMS.map(pl =>
+    `<div class="compare-row" data-plat="${pl}">
+      <div class="compare-name"><span class="compare-badge">${PLAT_BADGE[pl]}</span><span>${PLAT_LABEL[pl]}</span></div>
+      <div class="compare-track"><div class="compare-fill" id="cmpFill-${pl}"></div></div>
+      <div class="compare-val" id="cmpVal-${pl}">$0.00<span>0% margin</span></div>
+    </div>`).join("");
+}
+function renderCompare(v){
+  const results = PLATFORMS.map(pl => ({pl, r: evaluate(pl, v)}));
+  const maxAbs = Math.max(1, ...results.map(o => Math.abs(o.r.profit)));
+  results.forEach(({pl, r}) => {
+    const fill = $("cmpFill-" + pl), val = $("cmpVal-" + pl);
+    fill.style.width = Math.min(100, (Math.abs(r.profit) / maxAbs) * 100) + "%";
+    fill.classList.toggle("neg", r.profit < 0);
+    val.innerHTML = `${money(r.profit)}<span>${(r.margin * 100).toFixed(1)}% margin</span>`;
+    const row = document.querySelector('.compare-row[data-plat="' + pl + '"]');
+    row.classList.toggle("is-current", pl === v.platform);
+  });
+  let wn = "";
+  if (v.platform === "whatnot"){
+    const ts = $("tier");
+    wn = ` Whatnot uses your ${ts.options[ts.selectedIndex].text.split(" (")[0]} tier and ${$("vertical").value} category.`;
+  }
+  $("compareNote").textContent = `Same inputs as the Live Calculator tab: item ${money(v.p)}, buyer shipping ${money(v.s)}, tax ${money(v.t)}, label ${money(v.label)}, packing ${money(v.pack)}, cost ${money(v.cogs)}.${wn} Margin is on item + shipping. Vinted and Facebook Marketplace are a starting point only — confirm them in your own market.`;
+}
+
+/* ---------- Target pricing ---------- */
+let targetMode = "profit";
+
+function solvePrice(plat, v, mode, target, ceilToCent){
+  const profitAt = (P) => {
+    const fee = feeFor(plat, P, v.s, v.t);
+    const proc = procFor(plat, P, v.s, v.t);
+    const extra = mode === "breakeven" ? 0 : (v.tip - v.refund);
+    const profit = P + v.s + extra - fee - proc - v.label - v.pack - v.cogs;
+    if (mode === "margin") return profit - (target / 100) * (P + v.s);
+    return profit - target;
+  };
+  if (profitAt(0) >= 0) return 0;
+  let lo = 0, hi = Math.max(100, v.p * 6 + 200);
+  let guard = 0;
+  while (profitAt(hi) < 0 && guard++ < 30) hi *= 2;
+  if (profitAt(hi) < 0) return null;
+  for (let i = 0; i < 60; i++){
+    const mid = (lo + hi) / 2;
+    if (profitAt(mid) < 0) lo = mid; else hi = mid;
+  }
+  return ceilToCent ? Math.ceil(hi * 100) / 100 : hi;
+}
+function readTarget(){
+  let tv = parseFloat($("targetVal").value);
+  if (!isFinite(tv) || tv < 0) tv = 0;
+  if (targetMode === "margin") tv = Math.min(tv, 95);
+  return tv;
+}
+function renderPricing(v){
+  const target = readTarget();
+  const beAll = PLATFORMS.map(pl => solvePrice(pl, v, "breakeven", 0, false));
+  const reqs = PLATFORMS.map(pl => solvePrice(pl, v, targetMode, target, true));
+  const valid = reqs.filter(x => x !== null);
+  const minReq = valid.length ? Math.min(...valid) : null;
+  $("targetBody").innerHTML = PLATFORMS.map((pl, i) => {
+    const be = beAll[i], req = reqs[i];
+    let keep = "—", marg = "—";
+    if (req !== null){
+      const ev = evaluate(pl, Object.assign({}, v, {p: req}));
+      keep = money(ev.profit);
+      marg = (ev.margin * 100).toFixed(1) + "%";
+    }
+    return `<tr class="${pl === v.platform ? "is-current" : ""}">
+      <td><span class="plat-cell"><span class="compare-badge">${PLAT_BADGE[pl]}</span>${PLAT_LABEL[pl]}</span></td>
+      <td>${be === null ? "—" : money(be)}</td>
+      <td class="${req !== null && req === minReq ? "best" : ""}">${req === null ? "—" : money(req)}</td>
+      <td>${keep}</td>
+      <td>${marg}</td>
+    </tr>`;
+  }).join("");
+  const modeText = targetMode === "profit"
+    ? `you keep ${money(target)} per sale`
+    : `you keep a ${target}% margin on item + shipping`;
+  $("targetNote").textContent = `Price solved so ${modeText} on each platform, using the same inputs as the Live Calculator tab (item ${money(v.p)}, buyer shipping ${money(v.s)}, tax ${money(v.t)}, label ${money(v.label)}, packing ${money(v.pack)}, item cost ${money(v.cogs)}). Rounded up to the cent. Break-even uses the calculator's rule (tips and refunds not counted).`;
+}
+
+/* ---------- Main calculator ---------- */
+let lastValues = null;
 
 function compute(){
   const plat = $("platform").value;
@@ -316,11 +567,11 @@ function compute(){
     ["<strong>You keep</strong>", profit],
   ];
   $("breakdown").innerHTML = rows.map(([k,v]) =>
-    `<tr><td>${k}</td><td class="num ${v<0?"neg":""}">${money(v)}</td></tr>`).join("");
+    `<tr><td>${k}</td><td class="num ${v<0?"neg-text":""}">${money(v)}</td></tr>`).join("");
 
   const pv = $("profit");
   pv.textContent = money(profit);
-  pv.className = "v " + (profit < 0 ? "neg" : "pos");
+  pv.className = "result-value " + (profit < 0 ? "neg" : "pos");
 
   const margin = (p + s) > 0 ? profit / (p + s) : 0;
   $("extra").textContent = `Payout after fees: ${money(payout)} · margin on item + shipping: ${(margin*100).toFixed(1)}%` +
@@ -348,32 +599,46 @@ function compute(){
     warn.style.display = "none";
   }
   if (note) { warn.style.display = "block"; warn.textContent = note; }
-}
 
-function feeFor(plat, p, s, t){
+  /* ---- Dashboard visuals ---- */
+  const mb = $("marginBadge");
+  mb.textContent = `${(margin*100).toFixed(1)}% margin`;
+  mb.className = "result-badge" + (margin < 0 ? " neg" : "");
+  $("kpiPayout").textContent = money(payout);
+  $("kpiPayout").className = "v" + (payout < 0 ? " neg-text" : "");
+  $("kpiMargin").textContent = `${(margin*100).toFixed(1)}%`;
+  $("kpiMargin").className = "v" + (margin < 0 ? " neg-text" : "");
+  $("kpiRoi").textContent = cogs > 0 ? `${((profit / cogs) * 100).toFixed(0)}%` : "—";
+  $("kpiRoi").className = "v" + (cogs > 0 && profit < 0 ? " neg-text" : "");
+
+  let tag = PLAT_LABEL[plat] || plat;
   if (plat === "whatnot"){
-    const vert = $("vertical").value;
-    const rate = (WN_GRID[vert] || WN_GRID["Other"])[TIER_IDX[$("tier").value]];
-    return Math.min(p, 1500) * rate;
+    const ts = $("tier");
+    tag += " · " + ts.options[ts.selectedIndex].text.split(" (")[0] + " · " + $("vertical").value;
+  } else if (plat === "etsy"){
+    tag += $("etsyBank").value === "us" ? " · US bank" : " · Korea bank";
   }
-  if (plat === "poshmark") return p < 15 ? 2.95 : p * 0.20;
-  const r = RATES[plat];
-  let f = bases(r.base, p, s, t) * r.rate + r.fixed;
-  if (plat === "ebay"){ const b = p + s + t; f = b * 0.136 + (b <= 10 ? 0.30 : 0.40); }
-  if (plat === "facebook") f = Math.max((p + s) * 0.10, 0.80);
-  return f;
-}
-function procFor(plat, p, s, t){
-  if (plat === "whatnot") return (p + s + t) * 0.029 + 0.30;
-  if (plat === "poshmark") return 0;
-  const r = RATES[plat];
-  if (plat === "etsy" && $("etsyBank").value === "us") return (p + s + t) * 0.03 + 0.25;
-  return bases(r.pbase, p, s, t) * r.prate + r.pfixed;
+  $("resultPlatformTag").textContent = tag;
+
+  updateDonut({fee, proc, label, pack, cogs, profit});
+  lastValues = {platform: plat, p, s, t, label, pack, cogs, tip, refund};
+  renderCompare(lastValues);
+  renderPricing(lastValues);
 }
 
+buildCompare();
 document.querySelectorAll("input,select").forEach(el => {
   el.addEventListener("input", compute);
   el.addEventListener("change", compute);
+});
+document.querySelectorAll(".seg button[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    targetMode = btn.dataset.mode;
+    document.querySelectorAll(".seg button[data-mode]").forEach(b => b.classList.toggle("is-active", b === btn));
+    $("targetLabel").textContent = targetMode === "profit" ? "Want to keep per sale ($)" : "Want this margin on item + ship (%)";
+    $("targetVal").value = targetMode === "margin" ? 25 : 12;
+    if (lastValues) renderPricing(lastValues);
+  });
 });
 compute();
 </script>

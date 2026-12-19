@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,224 +12,316 @@
 <meta property="og:url" content="https://sellerops-hq.github.io/whatnot-profit-calculator/">
 <meta property="og:image" content="https://sellerops-hq.github.io/whatnot-profit-calculator/same_sale.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06070c">
+<script>try{var __t=localStorage.getItem("sellerops-theme");if(__t)document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glass.css">
 <style>
-  :root{
-    --ink:#15181c; --body:#3d444d; --quiet:#6b7280; --line:#e3e7ec; --bg:#ffffff;
-    --wash:#f7f8fa; --teal:#0f766e; --teal-soft:#e6f4f1; --gold:#b45309; --gold-soft:#fdf3e3;
+  h2{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.12;letter-spacing:-.025em;margin:8px 0 10px}
+  h3{font-family:var(--display);font-size:15px;margin:0 0 4px}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .section{padding:46px 0 0;scroll-margin-top:96px}
+  .sec-head{max-width:66ch;margin-bottom:2px}
+  .sec-head p{color:var(--body);margin:0;font-size:14.5px}
+
+  /* hero */
+  .hero-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:34px;align-items:center;padding:8px 4px 10px}
+  .hero-art{padding:12px;border-radius:26px}
+  .hero-art img{display:block;width:100%;border-radius:15px;border:1px solid rgba(255,255,255,.12)}
+  .note{font-size:11.5px;color:var(--quiet);margin:10px 4px 2px;line-height:1.5}
+
+  /* three numbers */
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+  .num-card{padding:24px;overflow:hidden}
+  .num-card .k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);font-weight:600}
+  .num-card .v{font-family:var(--display);font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:8px 0 8px}
+  .num-card .n{font-size:12.5px;color:var(--body);line-height:1.6;margin:0}
+  .num-card.gold .v{color:var(--accent-3)}
+  .num-card.teal .v{color:var(--accent-2)}
+  .num-card::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.28),transparent 68%);pointer-events:none}
+
+  /* fee math */
+  .split-card{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:30px;align-items:center;padding:28px}
+  .split-copy p{color:var(--body);font-size:14.5px;margin:0}
+  .shot{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);display:block;box-shadow:0 22px 56px -26px rgba(0,0,0,.85)}
+
+  /* workbook table */
+  .sheet-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+  .sheet-table th,.sheet-table td{text-align:left;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+  .sheet-table th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);font-weight:600}
+  .sheet-table tr:last-child td{border-bottom:0}
+  .sheet-pill{
+    display:inline-block;font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.04em;
+    padding:4px 9px;border-radius:8px;white-space:nowrap;
+    background:rgba(var(--accent-rgb),.13);border:1px solid rgba(var(--accent-rgb),.28);color:var(--accent);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased}
-  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
-  h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:12px 0 16px;max-width:20ch}
-  h1 em{font-style:normal;color:var(--teal)}
-  h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
-  h3{font-size:17px;margin:0 0 6px}
-  p{margin:0 0 12px;color:var(--body)}
-  .lede{font-size:19px;color:var(--body);max-width:60ch}
-  .hero{padding:56px 0 44px}
-  .hero-grid{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
-  .hero-copy{flex:1 1 400px}
-  .hero-art{flex:1 1 380px}
-  .hero-art img{width:100%;border:1px solid var(--line);border-radius:14px;display:block}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
-  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;
-    padding:14px 20px;border-radius:11px;font-size:16px}
-  .btn.teal{background:var(--teal)}
-  .btn.line{background:#fff;color:var(--ink);border:1px solid #cfd6df}
-  .btn small{display:block;font-weight:400;font-size:12px;opacity:.72;margin-top:2px}
-  .meta{font-size:13px;color:var(--quiet)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .chip{font-size:12.5px;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:5px 11px}
-  .nums{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
-  .num{flex:1 1 220px;background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .num .k{font-size:13px;color:var(--quiet);margin-bottom:6px}
-  .num .v{font-size:30px;font-weight:700;letter-spacing:-.02em}
-  .num .n{font-size:13px;color:var(--body);margin-top:6px}
-  .num.gold{background:var(--gold-soft);border-color:#f3d6a8}
-  .num.gold .v{color:var(--gold)}
-  .num.teal{background:var(--teal-soft);border-color:#bfe0da}
-  .num.teal .v{color:var(--teal)}
-  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
-  th,td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--quiet)}
-  td.sheet{font-weight:700;width:170px;white-space:nowrap}
-  .shot{border:1px solid var(--line);border-radius:14px;display:block;width:100%;margin-top:18px}
-  .two{display:flex;gap:32px;flex-wrap:wrap}
-  .two > div{flex:1 1 360px}
-  .price-card{background:var(--wash);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:14px}
-  .price{font-size:40px;font-weight:700;letter-spacing:-.02em}
-  .price s{font-size:18px;color:var(--quiet);font-weight:400;margin-left:8px}
-  ul.checks{list-style:none;padding:0;margin:14px 0 0}
-  ul.checks li{padding:6px 0 6px 26px;position:relative;color:var(--body);font-size:15.5px}
-  ul.checks li:before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;border-radius:3px;
-    background:var(--teal);opacity:.85}
-  ul.cross li:before{background:#c9d0d8}
-  details{border-bottom:1px solid var(--line);padding:16px 0}
-  summary{font-weight:600;cursor:pointer;font-size:16.5px}
-  details p{font-size:15.5px;margin:10px 0 0}
-  footer{padding:36px 0 60px;font-size:13px;color:var(--quiet)}
-  footer ul{padding-left:18px;margin:8px 0}
-  footer li{margin-bottom:4px}
-  .note{font-size:13px;color:var(--quiet);margin-top:10px}
-  .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);
-    border-radius:999px;padding:4px 10px;margin-bottom:8px}
+  .sheet-table td:first-child{width:150px}
+  .sheet-table td{color:var(--body)}
+
+  /* two-column checks */
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+  ul.checks{list-style:none;padding:0;margin:12px 0 0}
+  ul.checks li{padding:7px 0 7px 28px;position:relative;color:var(--body);font-size:13.5px;line-height:1.55}
+  ul.checks li:before{
+    content:"";position:absolute;left:0;top:12px;width:14px;height:14px;border-radius:5px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    box-shadow:0 0 12px rgba(var(--accent-rgb),.45);
+  }
+  ul.cross li:before{background:rgba(255,255,255,.16);box-shadow:none}
+
+  /* price */
+  .price-card{padding:30px;overflow:hidden}
+  .badge{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;
+    color:#070b14;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border-radius:999px;padding:5px 12px;margin-bottom:10px;
+  }
+  .price-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:start;margin-top:6px}
+  .price{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .price s{font-size:18px;color:var(--quiet);font-weight:400;margin-left:10px;letter-spacing:0}
+  .meta{font-size:12.5px;color:var(--quiet);margin:10px 0 0}
+  .price-card ul.checks{margin-top:4px}
+
+  /* footer */
+  footer.glass{margin-top:52px}
+
+  @media (max-width:960px){
+    .hero-split,.split-card,.price-grid{grid-template-columns:1fr}
+    .hero-split{gap:24px}
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .split-copy{order:2}
+    .split-card figure{margin:0}
+  }
+  @media (max-width:640px){
+    .section{padding-top:34px}
+    .num-card{padding:20px}
+    .price-card,.split-card{padding:20px 18px}
+    .sheet-table td:first-child{width:112px}
+  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <section class="hero">
-    <div class="kicker">For Whatnot sellers · Excel &amp; Google Sheets</div>
-    <div class="hero-grid">
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-vignette"></div>
+  <div class="theme-flash" id="themeFlash"></div>
+</div>
+
+<div class="shell">
+
+  <header class="topbar glass">
+    <a class="brand" href="index.html"><span class="brand-mark">◈</span> SellerOps<em>HQ</em></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#numbers">Why</a>
+      <a href="#fees">Fee math</a>
+      <a href="#inside">Inside</a>
+      <a href="#buy">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button class="theme-dot is-active" type="button" data-theme-set="aurora" title="Aurora" aria-label="Aurora theme" aria-pressed="true"></button>
+        <button class="theme-dot" type="button" data-theme-set="emerald" title="Emerald" aria-label="Emerald theme" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-theme-set="sunset" title="Sunset" aria-label="Sunset theme" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-theme-set="cyber" title="Cyber" aria-label="Cyber theme" aria-pressed="false"></button>
+        <button class="theme-dot" type="button" data-theme-set="obsidian" title="Obsidian" aria-label="Obsidian theme" aria-pressed="false"></button>
+      </div>
+      <a class="btn btn-primary btn-sm" href="calculator.html">Free calculator</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero hero-split">
       <div class="hero-copy">
-        <h1>A payout tells you what arrived. <em>Not what you made.</em></h1>
-        <p class="lede">Live Show Profit OS 2027 tracks commission, processing, the labels you paid, the giveaways
+        <div class="kicker" data-rise><span class="pulse-dot"></span> For Whatnot sellers · Excel &amp; Google Sheets</div>
+        <h1 data-rise>A payout tells you what arrived. <span class="grad">Not what you made.</span></h1>
+        <p class="lede" data-rise>Live Show Profit OS 2027 tracks commission, processing, the labels you paid, the giveaways
           you gave and what the inventory cost — so a show ends with one honest number: what you kept per live hour.</p>
-        <div class="cta-row">
-          <a class="btn teal" href="calculator.html">Open the free calculator<small>One sale, checked properly · no signup</small></a>
-          <a class="btn line" id="buyBtn" href="https://selleropshq.gumroad.com/l/liveshow-profit-os-2027">Get the full tracker<small>$9.99 · Excel + Google Sheets</small></a>
+        <div class="cta-row" data-rise>
+          <a class="btn btn-primary" href="calculator.html">Open the free calculator<small>One sale, checked properly · no signup</small></a>
+          <a class="btn btn-ghost" id="buyBtn" href="https://selleropshq.gumroad.com/l/liveshow-profit-os-2027">Get the full tracker<small>$9.99 · Excel + Google Sheets</small></a>
         </div>
-        <div class="chips">
-          <span class="chip">Fee rates checked 18 Dec 2026</span>
-          <span class="chip">Whatnot tiered rates since 21 Sep 2026</span>
-          <span class="chip">No macros, no subscription</span>
+        <div class="chips" data-rise>
+          <span class="chip"><i></i>Fee rates checked 18 Dec 2026</span>
+          <span class="chip"><i></i>Whatnot tiered rates since 21 Sep 2026</span>
+          <span class="chip"><i></i>No macros, no subscription</span>
         </div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art glass" data-rise>
         <img src="same_sale.png" alt="The same $45 sale across six marketplaces, each leaving a different profit">
         <p class="note">The same $45 sale, six platforms, six different answers. Real numbers from the fee table.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Three numbers nobody keeps track of</h2>
-    <p>Every live seller knows their gross. Almost nobody knows these three, and they decide whether the hours were worth it.</p>
-    <div class="nums">
-      <div class="num gold">
-        <div class="k">Giveaways</div>
-        <div class="v">$0.00</div>
-        <div class="n">The sale price of a giveaway. The prize and the label you paid are real money, and they are missing from almost every tracker.</div>
+    <!-- ============ THREE NUMBERS ============ -->
+    <section class="section" id="numbers">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The blind spot</span>
+        <h2>Three numbers nobody keeps track of</h2>
+        <p>Every live seller knows their gross. Almost nobody knows these three, and they decide whether the hours were worth it.</p>
       </div>
-      <div class="num">
-        <div class="k">Lot cost per unit</div>
-        <div class="v">?</div>
-        <div class="n">A case cost is not an item cost. Until it is split, every profit number for stock sold from that case is a guess.</div>
+      <div class="grid-3">
+        <div class="card glass num-card gold reveal">
+          <div class="k">Giveaways</div>
+          <div class="v">$0.00</div>
+          <p class="n">The sale price of a giveaway. The prize and the label you paid are real money, and they are missing from almost every tracker.</p>
+        </div>
+        <div class="card glass num-card reveal">
+          <div class="k">Lot cost per unit</div>
+          <div class="v">?</div>
+          <p class="n">A case cost is not an item cost. Until it is split, every profit number for stock sold from that case is a guess.</p>
+        </div>
+        <div class="card glass num-card teal reveal">
+          <div class="k">Profit per live hour</div>
+          <div class="v">/hr</div>
+          <p class="n">Gross tells you how busy you were. This tells you whether to run that format again.</p>
+        </div>
       </div>
-      <div class="num teal">
-        <div class="k">Profit per live hour</div>
-        <div class="v">/hr</div>
-        <div class="n">Gross tells you how busy you were. This tells you whether to run that format again.</div>
+    </section>
+
+    <!-- ============ FEE MATH ============ -->
+    <section class="section" id="fees">
+      <div class="card glass split-card reveal">
+        <div class="split-copy">
+          <span class="eyebrow">The fee math</span>
+          <h2>Most spreadsheets use the wrong fee</h2>
+          <p>Whatnot charges commission on the <strong>item price only</strong>. Payment processing runs on the <strong>whole order</strong>,
+            shipping and tax included. And since 21 September 2026 the commission rate drops as your sales grow, tier by tier.
+            A sheet that multiplies the order total by a flat 8% is wrong on nearly every sale — usually in your favour, which is worse.</p>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="fee_anatomy.png" alt="Where a $45 Whatnot sale goes: commission, processing, label, cost and what the seller keeps">
+          <p class="note">Whatnot: 8% of the item price (Standard tier) + 2.9% + $0.30 on the whole order. Rates checked 18 Dec 2026.</p>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Most spreadsheets use the wrong fee</h2>
-    <p>Whatnot charges commission on the <strong>item price only</strong>. Payment processing runs on the <strong>whole order</strong>,
-      shipping and tax included. And since 21 September 2026 the commission rate drops as your sales grow, tier by tier.
-      A sheet that multiplies the order total by a flat 8% is wrong on nearly every sale — usually in your favour, which is worse.</p>
-    <img class="shot" src="fee_anatomy.png" alt="Where a $45 Whatnot sale goes: commission, processing, label, cost and what the seller keeps">
-    <p class="note">Whatnot: 8% of the item price (Standard tier) + 2.9% + $0.30 on the whole order. Rates checked 18 Dec 2026.</p>
-  </section>
-
-  <section>
-    <h2>What is inside the workbook</h2>
-    <table>
-      <tr><th>Sheet</th><th>What it answers</th></tr>
-      <tr><td class="sheet">SETTINGS</td><td>Fee rules for six platforms, each with its source and the date it was checked — plus your Whatnot tier, tax reserve and targets.</td></tr>
-      <tr><td class="sheet">SHOWS</td><td>One row per show: hours live, hours packing, giveaways, real profit, profit per live hour.</td></tr>
-      <tr><td class="sheet">SALES</td><td>One row per order: commission, processing, payout, profit, margin, ROI.</td></tr>
-      <tr><td class="sheet">INVENTORY</td><td>SKU, source, cost, quantity left, days held, stock value.</td></tr>
-      <tr><td class="sheet">LOTS</td><td>Cases and collections: cost per unit, break-even, how much is recovered.</td></tr>
-      <tr><td class="sheet">DASHBOARD</td><td>Totals, by platform, by month, by show.</td></tr>
-      <tr><td class="sheet">PRICING</td><td>The price you need for the profit you want, per platform.</td></tr>
-      <tr><td class="sheet">TAX 1099-K</td><td>Gross next to real profit, plus a reserve estimate.</td></tr>
-    </table>
-    <img class="shot" src="dashboard.png" alt="Dashboard with gross sales, fees, cost of goods, giveaways and net profit">
-  </section>
-
-  <section>
-    <div class="two">
-      <div>
-        <h2>Also in the box</h2>
-        <ul class="checks">
-          <li>A 3-page quick start guide (PDF)</li>
-          <li>26 copy-paste AI prompts for titles, descriptions, show rundowns, buyer replies and monthly reviews (PDF + TXT)</li>
-          <li>A worked sample show on every sheet, so you see a full month before you type your own</li>
-          <li>Free updates when a platform changes a fee</li>
-          <li>Opens in Excel, Google Sheets, Numbers and LibreOffice — no macros</li>
-        </ul>
+    <!-- ============ INSIDE THE WORKBOOK ============ -->
+    <section class="section" id="inside">
+      <div class="card glass reveal" style="padding:28px">
+        <span class="eyebrow">The workbook</span>
+        <h2>What is inside the workbook</h2>
+        <div class="table-scroll" style="margin-top:6px">
+          <table class="sheet-table">
+            <tr><th>Sheet</th><th>What it answers</th></tr>
+            <tr><td><span class="sheet-pill">SETTINGS</span></td><td>Fee rules for six platforms, each with its source and the date it was checked — plus your Whatnot tier, tax reserve and targets.</td></tr>
+            <tr><td><span class="sheet-pill">SHOWS</span></td><td>One row per show: hours live, hours packing, giveaways, real profit, profit per live hour.</td></tr>
+            <tr><td><span class="sheet-pill">SALES</span></td><td>One row per order: commission, processing, payout, profit, margin, ROI.</td></tr>
+            <tr><td><span class="sheet-pill">INVENTORY</span></td><td>SKU, source, cost, quantity left, days held, stock value.</td></tr>
+            <tr><td><span class="sheet-pill">LOTS</span></td><td>Cases and collections: cost per unit, break-even, how much is recovered.</td></tr>
+            <tr><td><span class="sheet-pill">DASHBOARD</span></td><td>Totals, by platform, by month, by show.</td></tr>
+            <tr><td><span class="sheet-pill">PRICING</span></td><td>The price you need for the profit you want, per platform.</td></tr>
+            <tr><td><span class="sheet-pill">TAX 1099-K</span></td><td>Gross next to real profit, plus a reserve estimate.</td></tr>
+          </table>
+        </div>
+        <img class="shot" style="margin-top:20px" src="dashboard.png" alt="Dashboard with gross sales, fees, cost of goods, giveaways and net profit">
       </div>
-      <div>
-        <h2>What it does not do</h2>
-        <ul class="checks cross">
-          <li>It does not connect to Whatnot or import sales automatically — you type one row per order, about 30 seconds a sale</li>
-          <li>It is not tax advice: a 1099-K reports gross payments, not profit, and the reserve % is your own estimate</li>
-          <li>It does not promise a number of sales — nobody can, and anyone who does is selling you something else</li>
-        </ul>
+    </section>
+
+    <!-- ============ ALSO IN THE BOX / NOT ============ -->
+    <section class="section">
+      <div class="grid-2">
+        <div class="card glass reveal">
+          <span class="eyebrow">Included</span>
+          <h2>Also in the box</h2>
+          <ul class="checks">
+            <li>A 3-page quick start guide (PDF)</li>
+            <li>26 copy-paste AI prompts for titles, descriptions, show rundowns, buyer replies and monthly reviews (PDF + TXT)</li>
+            <li>A worked sample show on every sheet, so you see a full month before you type your own</li>
+            <li>Free updates when a platform changes a fee</li>
+            <li>Opens in Excel, Google Sheets, Numbers and LibreOffice — no macros</li>
+          </ul>
+        </div>
+        <div class="card glass reveal">
+          <span class="eyebrow">Honest limits</span>
+          <h2>What it does not do</h2>
+          <ul class="checks cross">
+            <li>It does not connect to Whatnot or import sales automatically — you type one row per order, about 30 seconds a sale</li>
+            <li>It is not tax advice: a 1099-K reports gross payments, not profit, and the reserve % is your own estimate</li>
+            <li>It does not promise a number of sales — nobody can, and anyone who does is selling you something else</li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="buy">
-    <div class="badge">LAUNCH</div>
-    <h2>Price</h2>
-    <div class="price-card">
-      <div class="price">$9.99 <s>$12.99</s></div>
-      <p class="meta">One-time. No subscription. Instant download: workbook + guide + prompt pack.</p>
-      <ul class="checks">
-        <li>The 8-sheet workbook (.xlsx)</li>
-        <li>Quick start guide and AI prompt pack</li>
-        <li>The free single-show calculator, included as a thank-you</li>
-        <li>Fee table updates at no cost when a platform changes a rate</li>
-      </ul>
-      <div class="cta-row">
-        <a class="btn teal" id="buyBtn2" href="https://selleropshq.gumroad.com/l/liveshow-profit-os-2027">Buy the tracker<small>Secure checkout on Gumroad · instant download</small></a>
-        <a class="btn line" href="calculator.html">Try the free calculator first</a>
+    <!-- ============ PRICING ============ -->
+    <section class="section" id="buy">
+      <div class="card glass price-card reveal">
+        <span class="badge">LAUNCH</span>
+        <div class="price-grid">
+          <div>
+            <span class="eyebrow">One-time</span>
+            <h2>Price</h2>
+            <div class="price">$9.99 <s>$12.99</s></div>
+            <p class="meta">One-time. No subscription. Instant download: workbook + guide + prompt pack.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" id="buyBtn2" href="https://selleropshq.gumroad.com/l/liveshow-profit-os-2027">Buy the tracker<small>Secure checkout on Gumroad · instant download</small></a>
+              <a class="btn btn-ghost" href="calculator.html">Try the free calculator first</a>
+            </div>
+            <p class="note" id="buyNote">Secure checkout on Gumroad. Instant download after payment.</p>
+          </div>
+          <ul class="checks">
+            <li>The 8-sheet workbook (.xlsx)</li>
+            <li>Quick start guide and AI prompt pack</li>
+            <li>The free single-show calculator, included as a thank-you</li>
+            <li>Fee table updates at no cost when a platform changes a rate</li>
+          </ul>
+        </div>
       </div>
-      <p class="note" id="buyNote">Secure checkout on Gumroad. Instant download after payment.</p>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Questions</h2>
-    <details>
-      <summary>Which platforms does the fee table cover?</summary>
-      <p>Whatnot (with the US tier grid, Standard to Tier 6), eBay, Poshmark, Mercari, Depop, Etsy and Vinted, plus a row for your own
-        platform. Every rate is editable and carries its source and the date it was checked. Vinted and Facebook Marketplace are
-        marked as unconfirmed, because their fee pages were not checked when this version shipped.</p>
-    </details>
-    <details>
-      <summary>Will it work in Google Sheets?</summary>
-      <p>Upload the .xlsx to Google Drive and open it with Google Sheets. Formulas, dropdowns and conditional formatting carry over.
-        Excel, Numbers and LibreOffice open it directly. There are no macros, so nothing is blocked on upload.</p>
-    </details>
-    <details>
-      <summary>I sell in the UK, Canada or the EU. Is it still useful?</summary>
-      <p>The structure is the same, but the default rates are US. Every rate is one editable cell with a source next to it, and the
-        quick start guide shows which cell to change. If a market's numbers are missing, tell me and the table gets fixed — buyers
-        get the update free.</p>
-    </details>
-    <details>
-      <summary>Why should I trust the fee numbers?</summary>
-      <p>Each rate was read from the platform's own page on 18 December 2026 and the URL sits in the workbook next to it. That date is
-        on the page and in the file, so you can see how current it is before you trust it.</p>
-    </details>
-    <details>
-      <summary>Is a spreadsheet really enough?</summary>
-      <p>For one to three shows a week, yes. The limits arrive when you want automatic imports, crosslisting removal or live payout
-        reconciliation — that is software territory, and it costs a monthly fee. This file's job is to tell you what a show made,
-        if you will enter what it cost.</p>
-    </details>
-  </section>
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Questions</span>
+        <h2>Questions</h2>
+      </div>
+      <div class="reveal">
+        <details class="qa">
+          <summary>Which platforms does the fee table cover?</summary>
+          <div class="qa-body"><p>Whatnot (with the US tier grid, Standard to Tier 6), eBay, Poshmark, Mercari, Depop, Etsy and Vinted, plus a row for your own
+            platform. Every rate is editable and carries its source and the date it was checked. Vinted and Facebook Marketplace are
+            marked as unconfirmed, because their fee pages were not checked when this version shipped.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Will it work in Google Sheets?</summary>
+          <div class="qa-body"><p>Upload the .xlsx to Google Drive and open it with Google Sheets. Formulas, dropdowns and conditional formatting carry over.
+            Excel, Numbers and LibreOffice open it directly. There are no macros, so nothing is blocked on upload.</p></div>
+        </details>
+        <details class="qa">
+          <summary>I sell in the UK, Canada or the EU. Is it still useful?</summary>
+          <div class="qa-body"><p>The structure is the same, but the default rates are US. Every rate is one editable cell with a source next to it, and the
+            quick start guide shows which cell to change. If a market's numbers are missing, tell me and the table gets fixed — buyers
+            get the update free.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Why should I trust the fee numbers?</summary>
+          <div class="qa-body"><p>Each rate was read from the platform's own page on 18 December 2026 and the URL sits in the workbook next to it. That date is
+            on the page and in the file, so you can see how current it is before you trust it.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Is a spreadsheet really enough?</summary>
+          <div class="qa-body"><p>For one to three shows a week, yes. The limits arrive when you want automatic imports, crosslisting removal or live payout
+            reconciliation — that is software territory, and it costs a monthly fee. This file's job is to tell you what a show made,
+            if you will enter what it cost.</p></div>
+        </details>
+      </div>
+    </section>
 
-  <footer>
+  </main>
+
+  <footer class="glass">
     <strong>Fee sources</strong> — checked 18 December 2026
     <ul>
       <li>Whatnot: help.whatnot.com/hc/en-us/articles/4847069165965 (updated 9 Dec 2026) — tiered commission on GMV from 21 Sep 2026; processing 2.9% + $0.30 per order on the full order.</li>
@@ -243,6 +335,9 @@
   </footer>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="glass.js"></script>
 <script>
   // Gumroad product URL (live 2026-12-18). The buttons go straight to Gumroad checkout.
   const STORE_URL = "https://selleropshq.gumroad.com/l/liveshow-profit-os-2027";
