@@ -1,12 +1,14 @@
 /* ============================================================
-   SellerOpsHQ — shared glass UI behaviour
-   Theme switcher · animated orbs · GSAP Flip tab stage · reveals
+   SellerOpsHQ — Ledger UI behaviour
+   Single light theme · GSAP Flip tab stage · reveals · entrance
+   (Neon theme switcher and animated orbs were retired; every
+   lookup below is guarded so removed nodes never throw.)
    ============================================================ */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var THEMES = ["aurora", "emerald", "sunset", "cyber", "obsidian"];
+  var THEME = "ledger";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var hasGsap = typeof window.gsap !== "undefined";
   var hasFlip = hasGsap && typeof window.Flip !== "undefined";
@@ -15,37 +17,18 @@
     try { gsap.registerPlugin(Flip); } catch (e) { hasFlip = false; }
   }
 
-  /* ---------- Theme ---------- */
-  function readTheme() {
-    try { return localStorage.getItem("sellerops-theme"); } catch (e) { return null; }
-  }
-  function saveTheme(name) {
-    try { localStorage.setItem("sellerops-theme", name); } catch (e) {}
-  }
-
-  function applyTheme(name, animate) {
-    if (THEMES.indexOf(name) === -1) name = "aurora";
-    root.setAttribute("data-theme", name);
+  /* ---------- Theme (one ledger look; clear old neon names) ---------- */
+  function sanitizeTheme() {
+    if (root.getAttribute("data-theme") !== THEME) root.setAttribute("data-theme", THEME);
+    try {
+      if (localStorage.getItem("sellerops-theme") !== THEME) localStorage.setItem("sellerops-theme", THEME);
+    } catch (e) {}
     var dots = document.querySelectorAll("[data-theme-set]");
     for (var i = 0; i < dots.length; i++) {
-      var on = dots[i].getAttribute("data-theme-set") === name;
+      var on = dots[i].getAttribute("data-theme-set") === THEME;
       dots[i].classList.toggle("is-active", on);
       dots[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    if (animate && hasGsap && !reduced) {
-      var flash = document.getElementById("themeFlash");
-      if (flash) gsap.fromTo(flash, { opacity: 0.85 }, { opacity: 0, duration: 0.9, ease: "power2.out" });
-    }
-  }
-
-  /* ---------- Orbs ---------- */
-  function initOrbs() {
-    if (!hasGsap || reduced) return;
-    if (!document.querySelector(".orb")) return;
-    gsap.to(".orb-1", { x: 120, y: 90, scale: 1.14, duration: 16, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    gsap.to(".orb-2", { x: -140, y: 120, scale: 1.1, duration: 19, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    gsap.to(".orb-3", { x: 100, y: -120, scale: 1.18, duration: 22, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    gsap.to(".orb-4", { x: -90, y: -90, scale: 1.15, duration: 17, repeat: -1, yoyo: true, ease: "sine.inOut" });
   }
 
   /* ---------- Tab stage with GSAP Flip ---------- */
@@ -223,19 +206,7 @@
   }
 
   function init() {
-    var theme = readTheme();
-    applyTheme(theme || root.getAttribute("data-theme") || "aurora", false);
-
-    var dots = document.querySelectorAll("[data-theme-set]");
-    for (var i = 0; i < dots.length; i++) {
-      dots[i].addEventListener("click", function () {
-        var name = this.getAttribute("data-theme-set");
-        applyTheme(name, true);
-        saveTheme(name);
-      });
-    }
-
-    initOrbs();
+    sanitizeTheme();
     initTabs();
     initEntrance();
     initReveal();

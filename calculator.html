@@ -1,30 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="aurora">
+<html lang="en" data-theme="ledger">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whatnot &amp; Reseller Fee Calculator — what you actually keep</title>
 <meta name="description" content="Free fee and profit calculator for Whatnot live sellers, eBay, Poshmark, Mercari, Depop and Etsy. 2026 fee rates, checked 18 December 2026.">
-<meta name="theme-color" content="#06070c">
+<meta name="theme-color" content="#F6F4EF">
 <link rel="canonical" href="https://sellerops-hq.github.io/whatnot-profit-calculator/calculator.html">
-<script>try{var __t=localStorage.getItem("sellerops-theme");if(__t)document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="glass.css">
 </head>
 <body>
-
-<div class="bg-layer" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="orb orb-4"></div>
-  <div class="bg-noise"></div>
-  <div class="bg-vignette"></div>
-  <div class="theme-flash" id="themeFlash"></div>
-</div>
 
 <div class="shell">
 
@@ -37,16 +25,26 @@
       <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pricing">Target Pricing</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-tab="pro">Pro OS</button>
     </nav>
-    <div class="theme-switch" role="group" aria-label="Color theme">
-      <button class="theme-dot is-active" type="button" data-theme-set="aurora" title="Aurora" aria-label="Aurora theme" aria-pressed="true"></button>
-      <button class="theme-dot" type="button" data-theme-set="emerald" title="Emerald" aria-label="Emerald theme" aria-pressed="false"></button>
-      <button class="theme-dot" type="button" data-theme-set="sunset" title="Sunset" aria-label="Sunset theme" aria-pressed="false"></button>
-      <button class="theme-dot" type="button" data-theme-set="cyber" title="Cyber" aria-label="Cyber theme" aria-pressed="false"></button>
-      <button class="theme-dot" type="button" data-theme-set="obsidian" title="Obsidian" aria-label="Obsidian theme" aria-pressed="false"></button>
-    </div>
   </header>
 
+  <!-- ============ MOBILE STICKY RESULT SUMMARY (<=960px) ============ -->
+  <div class="mobile-summary" id="mobileStickyBar" aria-label="Live result summary">
+    <div class="ms-row">
+      <span class="ms-kept">You keep <strong class="ms-amount pos" id="mobileStickyProfit">$0.00</strong></span>
+      <span class="ms-plat" id="mobileStickyPlatform">Whatnot</span>
+    </div>
+    <div class="ms-track" id="mobileStickyTrack" aria-hidden="true">
+      <span class="ms-seg ms-fee"></span>
+      <span class="ms-seg ms-proc"></span>
+      <span class="ms-seg ms-label"></span>
+      <span class="ms-seg ms-pack"></span>
+      <span class="ms-seg ms-cogs"></span>
+      <span class="ms-seg ms-profit"></span>
+    </div>
+  </div>
+
   <section class="hero">
+    <div class="hero-stamp" aria-hidden="true">Rates checked<strong>18 DEC 2026</strong></div>
     <div class="kicker" data-rise><span class="pulse-dot"></span> Free tool · no signup</div>
     <h1 data-rise>What does a sale actually leave you? <span class="grad">Fees, shipping, cost — in one number.</span></h1>
     <p class="lede" data-rise>Built for Whatnot live sellers who also list on eBay, Poshmark, Mercari, Depop or Etsy.
@@ -63,7 +61,7 @@
     <!-- ============ LIVE CALCULATOR · INPUTS ============ -->
     <article class="card glass" id="cardInputs" data-tabs="calc">
       <div class="card-head">
-        <div class="card-title"><span class="dot"></span> Live Inputs</div>
+        <div class="card-title"><span class="dot"></span> Live Inputs <em class="card-no">Form 01</em></div>
         <span class="card-sub">One sale · every cost</span>
       </div>
 
@@ -164,7 +162,7 @@
     <!-- ============ LIVE RESULT (calc + analytics) ============ -->
     <article class="card glass" id="cardResult" data-tabs="calc analytics">
       <div class="card-head">
-        <div class="card-title"><span class="dot"></span> Live Result</div>
+        <div class="card-title"><span class="dot"></span> Live Result <em class="card-no">Sch. 02</em></div>
         <span class="card-sub" id="resultPlatformTag">Whatnot · Standard · Other / mixed</span>
       </div>
 
@@ -176,33 +174,44 @@
         <div class="result-badge" id="marginBadge">— margin</div>
       </div>
 
-      <div class="kpis">
-        <div class="kpi"><div class="k">Payout after fees</div><div class="v" id="kpiPayout">$0.00</div></div>
-        <div class="kpi"><div class="k">Margin on item + ship</div><div class="v" id="kpiMargin">0.0%</div></div>
-        <div class="kpi"><div class="k">ROI on item cost</div><div class="v" id="kpiRoi">—</div></div>
-      </div>
+      <div class="tier-hint" id="tierHint" hidden></div>
 
-      <div class="donut-wrap">
-        <div class="donut" aria-hidden="true">
-          <svg viewBox="0 0 160 160">
-            <circle class="track" cx="80" cy="80" r="64"></circle>
-            <circle class="seg" id="segProfit" cx="80" cy="80" r="64" stroke="var(--c-profit)"></circle>
-            <circle class="seg" id="segFee" cx="80" cy="80" r="64" stroke="var(--c-fee)"></circle>
-            <circle class="seg" id="segProc" cx="80" cy="80" r="64" stroke="var(--c-proc)"></circle>
-            <circle class="seg" id="segLabel" cx="80" cy="80" r="64" stroke="var(--c-label)"></circle>
-            <circle class="seg" id="segPack" cx="80" cy="80" r="64" stroke="var(--c-pack)"></circle>
-            <circle class="seg" id="segCogs" cx="80" cy="80" r="64" stroke="var(--c-cogs)"></circle>
-          </svg>
-          <div class="donut-center"><strong id="donutCenter">$0.00</strong><span>kept</span></div>
+      <div class="erosion-wrap">
+        <div class="erosion-head">
+          <div class="erosion-title">
+            <span class="erosion-kicker">The erosion · where it goes</span>
+            <span class="erosion-total">Seller-side gross <strong id="erosionTotal">$0.00</strong></span>
+          </div>
+          <span class="erosion-kept">Kept <strong id="donutCenter">$0.00</strong></span>
         </div>
+        <div class="erosion-stage">
+          <div class="erosion-bar" id="erosionBar" role="img" aria-label="Where the sale goes">
+            <span class="erosion-seg seg-fee" id="segFee"><span class="seg-tag" id="tagFee"></span></span>
+            <span class="erosion-seg seg-proc" id="segProc"><span class="seg-tag" id="tagProc"></span></span>
+            <span class="erosion-seg seg-label" id="segLabel"><span class="seg-tag" id="tagLabel"></span></span>
+            <span class="erosion-seg seg-pack" id="segPack"><span class="seg-tag" id="tagPack"></span></span>
+            <span class="erosion-seg seg-cogs" id="segCogs"><span class="seg-tag" id="tagCogs"></span></span>
+            <span class="erosion-seg seg-profit" id="segProfit"><span class="seg-tag" id="tagProfit"></span></span>
+          </div>
+          <svg class="erosion-frame" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 4 C 150 2, 320 7, 595 3 C 598 12, 594 27, 597 36 C 470 34, 220 38, 4 35 C 2 24, 7 13, 5 4 Z"></path>
+          </svg>
+        </div>
+        <div class="erosion-scale" aria-hidden="true"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
         <div class="legend" id="legend">
-          <div class="legend-row"><i style="background:var(--c-profit)"></i><span class="lbl">Profit you keep</span><span class="amt" id="legProfit">$0.00</span><span class="pct" id="pctProfit">0%</span></div>
           <div class="legend-row"><i style="background:var(--c-fee)"></i><span class="lbl">Marketplace fee</span><span class="amt" id="legFee">$0.00</span><span class="pct" id="pctFee">0%</span></div>
           <div class="legend-row"><i style="background:var(--c-proc)"></i><span class="lbl">Payment processing</span><span class="amt" id="legProc">$0.00</span><span class="pct" id="pctProc">0%</span></div>
           <div class="legend-row"><i style="background:var(--c-label)"></i><span class="lbl">Shipping label</span><span class="amt" id="legLabel">$0.00</span><span class="pct" id="pctLabel">0%</span></div>
           <div class="legend-row"><i style="background:var(--c-pack)"></i><span class="lbl">Packing</span><span class="amt" id="legPack">$0.00</span><span class="pct" id="pctPack">0%</span></div>
           <div class="legend-row"><i style="background:var(--c-cogs)"></i><span class="lbl">Item cost</span><span class="amt" id="legCogs">$0.00</span><span class="pct" id="pctCogs">0%</span></div>
+          <div class="legend-row legend-profit"><i style="background:var(--c-profit)"></i><span class="lbl">Profit you keep</span><span class="amt" id="legProfit">$0.00</span><span class="pct" id="pctProfit">0%</span></div>
         </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">Payout after fees</div><div class="v" id="kpiPayout">$0.00</div></div>
+        <div class="kpi"><div class="k">Margin on item + ship</div><div class="v" id="kpiMargin">0.0%</div></div>
+        <div class="kpi"><div class="k">ROI on item cost</div><div class="v" id="kpiRoi">—</div></div>
       </div>
 
       <table class="break">
@@ -220,7 +229,7 @@
     <!-- ============ FEE & MARGIN ANALYTICS ============ -->
     <article class="card glass is-hidden" id="cardCompare" data-tabs="analytics">
       <div class="card-head">
-        <div class="card-title"><span class="dot"></span> Same sale, every platform</div>
+        <div class="card-title"><span class="dot"></span> Same sale, every platform <em class="card-no">Form 03</em></div>
         <span class="card-sub">Net profit after every cost</span>
       </div>
       <div class="compare-list" id="compareList"></div>
@@ -230,7 +239,7 @@
     <!-- ============ TARGET PRICING ============ -->
     <article class="card glass is-hidden" id="cardPricing" data-tabs="pricing">
       <div class="card-head">
-        <div class="card-title"><span class="dot"></span> Target Pricing</div>
+        <div class="card-title"><span class="dot"></span> Target Pricing <em class="card-no">Form 04</em></div>
         <span class="card-sub">Same fee rules · solved backwards</span>
       </div>
       <p class="card-lead">Tell it what you want to keep, and it solves the item price each platform needs — using the same inputs as the Live Calculator tab.</p>
@@ -273,7 +282,7 @@
     <!-- ============ PRO OS · DETAILS ============ -->
     <article class="card glass is-hidden" id="cardDetails" data-tabs="pro">
       <div class="card-head">
-        <div class="card-title"><span class="dot"></span> Good to know</div>
+        <div class="card-title"><span class="dot"></span> Good to know <em class="card-no">Notes</em></div>
         <span class="card-sub">How this calculator thinks</span>
       </div>
       <div id="whats-inside">
@@ -379,44 +388,105 @@ function evaluate(plat, v){
   return {fee, proc, revenue, payout, profit, margin};
 }
 
-/* ---------- Donut chart ---------- */
-const DONUT_R = 64, DONUT_C = 2 * Math.PI * DONUT_R, DONUT_GAP = 3;
-function setSeg(id, startPx, rawPx){
-  const el = $(id);
+/* ---------- Erosion bar (visual only — reuses the numbers compute() already produced) ---------- */
+function updateTierHint(){
+  const el = $("tierHint");
   if (!el) return;
-  if (rawPx <= 0.01){ el.style.opacity = "0"; return; }
-  const draw = rawPx > DONUT_GAP * 2 ? rawPx - DONUT_GAP : rawPx;
-  const shift = rawPx > DONUT_GAP * 2 ? DONUT_GAP / 2 : 0;
-  el.style.opacity = "1";
-  el.style.strokeDasharray = `${draw} ${DONUT_C - draw}`;
-  el.style.strokeDashoffset = `${-(startPx + shift)}`;
+  const plat = $("platform").value;
+  if (plat !== "whatnot"){
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  const vert = $("vertical").value;
+  const grid = WN_GRID[vert] || WN_GRID["Other"];
+  const ts = $("tier");
+  const idx = TIER_IDX[ts.value];
+  const rate = grid[idx];
+  const p = num("price");
+  const base = Math.min(p, 1500);
+  const curName = ts.options[idx].text.split(" (")[0];
+  let msg;
+  if (idx < 6){
+    const nextOpt = ts.options[idx + 1];
+    const nextName = nextOpt.text.split(" (")[0];
+    const nextFrom = nextOpt.text.split(" (")[1].replace(")", "").split("\u2013")[0];
+    const nextRate = grid[idx + 1];
+    const save = base * (rate - nextRate);
+    msg = `${curName} ${(rate * 100).toFixed(2)}% now \u00b7 next ${nextName} at ${nextFrom}+: ${(nextRate * 100).toFixed(2)}% \u2014 ${money(save)} less commission at that tier on ${money(base)}${p > 1500 ? " (capped)" : ""}.`;
+  } else {
+    msg = `${curName} ${(rate * 100).toFixed(2)}% now \u00b7 top tier, no lower rate left.`;
+  }
+  el.textContent = msg;
+  el.hidden = false;
 }
+
+let lastDonut = null;
+
 function updateDonut(d){
+  lastDonut = d;
   const out = d.fee + d.proc + d.label + d.pack + d.cogs;
   const profitPos = Math.max(d.profit, 0);
   const total = Math.max(out + profitPos, 1e-6);
   const items = [
-    ["segProfit", profitPos, "legProfit", "pctProfit"],
-    ["segFee", d.fee, "legFee", "pctFee"],
-    ["segProc", d.proc, "legProc", "pctProc"],
-    ["segLabel", d.label, "legLabel", "pctLabel"],
-    ["segPack", d.pack, "legPack", "pctPack"],
-    ["segCogs", d.cogs, "legCogs", "pctCogs"],
+    ["segFee", d.fee, "legFee", "pctFee", "tagFee", "Fee"],
+    ["segProc", d.proc, "legProc", "pctProc", "tagProc", "Proc"],
+    ["segLabel", d.label, "legLabel", "pctLabel", "tagLabel", "Label"],
+    ["segPack", d.pack, "legPack", "pctPack", "tagPack", "Pack"],
+    ["segCogs", d.cogs, "legCogs", "pctCogs", "tagCogs", "Cost"],
+    ["segProfit", profitPos, "legProfit", "pctProfit", "tagProfit", "Kept"],
   ];
-  let cursor = 0;
-  items.forEach(([segId, val, legId, pctId]) => {
-    const raw = (val / total) * DONUT_C;
-    setSeg(segId, cursor, raw);
-    cursor += raw;
+  const barEl = $("erosionBar");
+  const barW = barEl ? barEl.clientWidth : 0;
+  items.forEach(([segId, val, legId, pctId, tagId, tagName]) => {
+    const segEl = $(segId);
+    const share = val / total;
+    if (segEl){
+      segEl.style.width = (share * 100).toFixed(3) + "%";
+      segEl.style.opacity = val <= 0.004 ? "0" : "1";
+      const tag = $(tagId);
+      if (tag){
+        tag.textContent = `${tagName} ${money(segId === "segProfit" ? d.profit : val)}`;
+        const px = share * barW;
+        const fits = val > 0.004 && barW > 0 && px >= tag.offsetWidth + 14 && (share >= 0.14 || px >= 64);
+        segEl.classList.toggle("show-tag", fits);
+      }
+    }
     const legEl = $(legId);
-    legEl.textContent = money(segId === "segProfit" ? d.profit : val);
-    $(pctId).textContent = Math.round((val / total) * 100) + "%";
-    const row = legEl.closest(".legend-row");
-    if (row) row.classList.toggle("is-zero", val <= 0.004);
+    if (legEl){
+      legEl.textContent = money(segId === "segProfit" ? d.profit : val);
+      const row = legEl.closest(".legend-row");
+      if (row) row.classList.toggle("is-zero", val <= 0.004);
+    }
+    const pctEl = $(pctId);
+    if (pctEl) pctEl.textContent = Math.round((val / total) * 100) + "%";
   });
   const center = $("donutCenter");
-  center.textContent = money(d.profit);
-  center.className = d.profit < 0 ? "neg-text" : "";
+  if (center){
+    center.textContent = money(d.profit);
+    center.className = d.profit < 0 ? "neg-text" : "";
+  }
+  const totalEl = $("erosionTotal");
+  if (totalEl) totalEl.textContent = money(total);
+  if (barEl){
+    barEl.setAttribute("aria-label", `Sale ${money(total)}: fees, label, packing and item cost take ${money(out)}; profit kept ${money(d.profit)}.`);
+  }
+  /* Mobile sticky summary (same numbers, separate IDs) */
+  const msp = $("mobileStickyProfit");
+  if (msp){
+    msp.textContent = money(d.profit);
+    msp.className = "ms-amount " + (d.profit < 0 ? "neg" : "pos");
+  }
+  const msTrack = $("mobileStickyTrack");
+  if (msTrack){
+    const msVals = [d.fee, d.proc, d.label, d.pack, d.cogs, profitPos];
+    Array.prototype.forEach.call(msTrack.children, (seg, i) => {
+      const val = msVals[i] || 0;
+      seg.style.width = ((val / total) * 100).toFixed(3) + "%";
+      seg.style.opacity = val <= 0.004 ? "0" : "1";
+    });
+  }
+  updateTierHint();
 }
 
 /* ---------- Platform comparison ---------- */
@@ -620,6 +690,16 @@ function compute(){
   }
   $("resultPlatformTag").textContent = tag;
 
+  const mspPlat = $("mobileStickyPlatform");
+  if (mspPlat){
+    let mtag = PLAT_LABEL[plat] || plat;
+    if (plat === "whatnot"){
+      const ts = $("tier");
+      mtag += " · " + ts.options[ts.selectedIndex].text.split(" (")[0];
+    }
+    mspPlat.textContent = mtag;
+  }
+
   updateDonut({fee, proc, label, pack, cogs, profit});
   lastValues = {platform: plat, p, s, t, label, pack, cogs, tip, refund};
   renderCompare(lastValues);
@@ -641,6 +721,17 @@ document.querySelectorAll(".seg button[data-mode]").forEach(btn => {
   });
 });
 compute();
+
+/* Re-fit in-segment labels and the mobile mini bar when the layout changes */
+let resizeRaf = null;
+window.addEventListener("resize", () => {
+  if (!lastDonut) return;
+  cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(() => updateDonut(lastDonut));
+});
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(() => { if (lastDonut) updateDonut(lastDonut); });
+}
 </script>
 </body>
 </html>

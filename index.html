@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="aurora">
+<html lang="en" data-theme="ledger">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,109 +12,227 @@
 <meta property="og:url" content="https://sellerops-hq.github.io/whatnot-profit-calculator/">
 <meta property="og:image" content="https://sellerops-hq.github.io/whatnot-profit-calculator/same_sale.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06070c">
-<script>try{var __t=localStorage.getItem("sellerops-theme");if(__t)document.documentElement.setAttribute("data-theme",__t);}catch(e){}</script>
+<meta name="theme-color" content="#F6F4EF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="glass.css">
 <style>
-  h2{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.12;letter-spacing:-.025em;margin:8px 0 10px}
-  h3{font-family:var(--display);font-size:15px;margin:0 0 4px}
-  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  .section{padding:46px 0 0;scroll-margin-top:96px}
-  .sec-head{max-width:66ch;margin-bottom:2px}
-  .sec-head p{color:var(--body);margin:0;font-size:14.5px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.75rem,3vw,2.45rem);line-height:1.08;letter-spacing:-.018em;margin:10px 0 12px;color:var(--ink)}
+  h3{font-family:var(--serif);font-size:1rem;margin:0 0 4px}
+  .eyebrow{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .section{padding:56px 0 0;scroll-margin-top:84px}
+  #numbers{padding-top:50px}
+  #fees{padding-top:66px}
+  #inside{padding-top:74px}
+  #buy{padding-top:70px}
+  #faq{padding-top:62px}
+  .sec-head{max-width:62ch;margin-bottom:2px}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:14.5px;line-height:1.65}
 
   /* hero */
-  .hero-split{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:34px;align-items:center;padding:8px 4px 10px}
-  .hero-art{padding:12px;border-radius:26px}
-  .hero-art img{display:block;width:100%;border-radius:15px;border:1px solid rgba(255,255,255,.12)}
-  .note{font-size:11.5px;color:var(--quiet);margin:10px 4px 2px;line-height:1.5}
+  .hero.hero-split{
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:44px;
+    align-items:center;
+    padding:22px 4px 12px;
+    max-width:none;
+  }
+  .hero-copy{min-width:0}
+  .hero-art{
+    position:relative;
+    padding:13px 13px 10px;
+    background:var(--sheet);
+    border:1px solid var(--ink);
+    border-radius:2px 18px 2px 2px;
+    box-shadow:8px 8px 0 var(--line);
+    transform:rotate(.6deg);
+  }
+  .hero-art img{display:block;width:100%;border-radius:0;border:1px solid var(--line)}
+  .hero-art .hero-stamp{right:-14px;top:-16px;background:rgba(251,249,244,.85);font-size:9px}
+  .hero-art .hero-stamp strong{font-size:11px}
+  .note{font:500 10.5px/1.55 var(--mono);letter-spacing:.01em;color:var(--muted);margin:10px 2px 2px}
 
-  /* three numbers */
-  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
-  .num-card{padding:24px;overflow:hidden}
-  .num-card .k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);font-weight:600}
-  .num-card .v{font-family:var(--display);font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:8px 0 8px}
-  .num-card .n{font-size:12.5px;color:var(--body);line-height:1.6;margin:0}
-  .num-card.gold .v{color:var(--accent-3)}
-  .num-card.teal .v{color:var(--accent-2)}
-  .num-card::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.28),transparent 68%);pointer-events:none}
+  /* three numbers — staggered ledger rows instead of an equal 3-column grid */
+  .ledger-rows{display:flex;flex-direction:column;margin-top:22px;border-top:2px solid var(--ink)}
+  .num-row{
+    display:grid;
+    grid-template-columns:minmax(0,.86fr) minmax(0,1.3fr);
+    gap:14px 36px;
+    align-items:end;
+    padding:24px 0 22px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .num-row:nth-child(2){padding-left:6%}
+  .num-row:nth-child(3){padding-left:2.5%;padding-right:9%}
+  .num-row .num-meta{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .num-row .k{font:500 10px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .num-row .v{
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:clamp(2.4rem,4.6vw,3.7rem);
+    line-height:.95;
+    letter-spacing:-.05em;
+    color:var(--ink);
+  }
+  .num-row:first-child .v{color:var(--red)}
+  .num-row .n{font-size:13.5px;color:var(--ink-2);line-height:1.65;margin:0;max-width:52ch;padding-bottom:4px}
 
   /* fee math */
-  .split-card{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:30px;align-items:center;padding:28px}
-  .split-copy p{color:var(--body);font-size:14.5px;margin:0}
-  .shot{width:100%;border-radius:14px;border:1px solid rgba(255,255,255,.12);display:block;box-shadow:0 22px 56px -26px rgba(0,0,0,.85)}
+  .split-card{
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    gap:38px;
+    align-items:center;
+    padding:30px 34px 32px 40px;
+  }
+  .split-copy p{color:var(--ink-2);font-size:14.5px;line-height:1.7;margin:0}
+  .split-card figure{margin:0;transform:rotate(-.5deg);position:relative}
+  .fig-tag{
+    display:inline-block;
+    font:600 9px/1 var(--mono);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--paper);
+    background:var(--ink);
+    padding:4px 6px;
+    margin-bottom:8px;
+  }
+  .shot{
+    width:100%;
+    border:1px solid var(--ink);
+    border-radius:0;
+    display:block;
+    box-shadow:6px 6px 0 var(--line);
+    background:#fff;
+  }
 
   /* workbook table */
-  .sheet-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
-  .sheet-table th,.sheet-table td{text-align:left;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
-  .sheet-table th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);font-weight:600}
-  .sheet-table tr:last-child td{border-bottom:0}
-  .sheet-pill{
-    display:inline-block;font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.04em;
-    padding:4px 9px;border-radius:8px;white-space:nowrap;
-    background:rgba(var(--accent-rgb),.13);border:1px solid rgba(var(--accent-rgb),.28);color:var(--accent);
+  .workbook-card{padding:30px 34px 32px 42px;border-radius:3px 3px 18px 3px}
+  .sheet-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+  .sheet-table th,.sheet-table td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .sheet-table th{
+    font:600 9px/1 var(--mono);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    border-bottom:1.5px solid var(--ink);
   }
-  .sheet-table td:first-child{width:150px}
-  .sheet-table td{color:var(--body)}
+  .sheet-table tr:last-child td{border-bottom:0}
+  .sheet-table td{color:var(--ink-2);line-height:1.55}
+  .sheet-table td:first-child{width:136px;padding-right:10px}
+  .sheet-pill{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.05em;
+    padding:3px 5px;
+    border-radius:0;
+    white-space:nowrap;
+    background:transparent;
+    border:1px solid var(--ink);
+    color:var(--ink);
+  }
 
   /* two-column checks */
-  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:26px;margin-top:22px;align-items:start}
+  .grid-2 .card:first-child{border-radius:2px;box-shadow:7px 7px 0 var(--line)}
+  .grid-2 .card:last-child{border-radius:2px 18px 2px 2px;background:transparent;box-shadow:none}
   ul.checks{list-style:none;padding:0;margin:12px 0 0}
-  ul.checks li{padding:7px 0 7px 28px;position:relative;color:var(--body);font-size:13.5px;line-height:1.55}
-  ul.checks li:before{
-    content:"";position:absolute;left:0;top:12px;width:14px;height:14px;border-radius:5px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    box-shadow:0 0 12px rgba(var(--accent-rgb),.45);
+  ul.checks li{
+    padding:8px 0 8px 27px;
+    position:relative;
+    color:var(--ink-2);
+    font-size:13.5px;
+    line-height:1.6;
+    border-bottom:1px dotted var(--line);
   }
-  ul.cross li:before{background:rgba(255,255,255,.16);box-shadow:none}
+  ul.checks li:last-child{border-bottom:0}
+  ul.checks li:before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:14px;
+    width:9px;
+    height:9px;
+    border-radius:0;
+    background:var(--red);
+    box-shadow:none;
+  }
+  ul.cross li:before{background:transparent;border:1.5px solid var(--ink);box-sizing:border-box}
 
   /* price */
-  .price-card{padding:30px;overflow:hidden}
-  .badge{
-    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;
-    color:#070b14;background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    border-radius:999px;padding:5px 12px;margin-bottom:10px;
+  .price-card{
+    padding:34px 38px 36px 46px;
+    overflow:hidden;
+    border-top:4px solid var(--ink);
+    border-radius:2px 22px 2px 2px;
+    box-shadow:10px 10px 0 var(--line);
+    position:relative;
   }
-  .price-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:start;margin-top:6px}
-  .price{font-family:var(--display);font-size:clamp(2.6rem,5vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:1}
-  .price s{font-size:18px;color:var(--quiet);font-weight:400;margin-left:10px;letter-spacing:0}
-  .meta{font-size:12.5px;color:var(--quiet);margin:10px 0 0}
-  .price-card ul.checks{margin-top:4px}
+  .badge{
+    display:inline-block;
+    font:600 10px/1 var(--mono);
+    letter-spacing:.14em;
+    color:var(--red);
+    background:transparent;
+    border:1.5px solid var(--red);
+    border-radius:2px;
+    padding:6px 9px;
+    margin-bottom:14px;
+    transform:rotate(-3deg);
+    box-shadow:inset 0 0 0 1px rgba(200,62,43,.24);
+  }
+  .price-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:start;margin-top:6px}
+  .price{
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:clamp(2.8rem,5.2vw,4rem);
+    letter-spacing:-.05em;
+    line-height:1;
+    color:var(--ink);
+    padding-bottom:.08em;
+  }
+  .price s{font-family:var(--mono);font-size:.34em;color:var(--muted);font-weight:400;margin-left:12px;letter-spacing:0;vertical-align:middle}
+  .meta{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+  .price-card ul.checks{margin-top:2px;border-top:1.5px solid var(--ink)}
+  .price-card .note{font-size:10px}
 
   /* footer */
-  footer.glass{margin-top:52px}
+  footer.glass{margin-top:64px}
 
   @media (max-width:960px){
-    .hero-split,.split-card,.price-grid{grid-template-columns:1fr}
-    .hero-split{gap:24px}
-    .grid-3{grid-template-columns:1fr}
-    .grid-2{grid-template-columns:1fr}
-    .split-copy{order:2}
-    .split-card figure{margin:0}
+    .hero.hero-split,.split-card,.price-grid{grid-template-columns:minmax(0,1fr)}
+    .hero.hero-split{gap:30px;padding-top:12px}
+    .ledger-rows{margin-top:18px}
+    .num-row{grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;padding:22px 0 20px}
+    .num-row:nth-child(2),.num-row:nth-child(3){padding-left:0;padding-right:0}
+    .grid-2{grid-template-columns:minmax(0,1fr)}
+    .split-card figure{transform:rotate(-.35deg)}
+    .workbook-card{padding:24px 22px 26px 32px}
+    .price-card{padding:28px 24px 30px 34px}
   }
   @media (max-width:640px){
-    .section{padding-top:34px}
-    .num-card{padding:20px}
-    .price-card,.split-card{padding:20px 18px}
-    .sheet-table td:first-child{width:112px}
+    .section{padding-top:40px}
+    #numbers,#fees,#inside,#buy,#faq{padding-top:40px}
+    .hero-art{transform:none;padding:10px 10px 8px;box-shadow:5px 5px 0 var(--line)}
+    .hero-art .hero-stamp{right:-4px;top:-12px}
+    .split-card,.workbook-card,.price-card{padding:22px 16px 24px 26px}
+    .price-card{box-shadow:6px 6px 0 var(--line)}
+    .sheet-table{font-size:12.5px}
+    .sheet-table td:first-child{width:102px}
+    .sheet-pill{font-size:9px;padding:3px 4px}
+    .price s{margin-left:8px}
+    .btn{white-space:normal}
+    .cta-row{gap:14px}
+    .hero-art .shot,.workbook-card .shot{box-shadow:4px 4px 0 var(--line)}
   }
 </style>
 </head>
 <body>
-
-<div class="bg-layer" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="orb orb-4"></div>
-  <div class="bg-noise"></div>
-  <div class="bg-vignette"></div>
-  <div class="theme-flash" id="themeFlash"></div>
-</div>
 
 <div class="shell">
 
@@ -128,13 +246,6 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="topbar-right">
-      <div class="theme-switch" role="group" aria-label="Color theme">
-        <button class="theme-dot is-active" type="button" data-theme-set="aurora" title="Aurora" aria-label="Aurora theme" aria-pressed="true"></button>
-        <button class="theme-dot" type="button" data-theme-set="emerald" title="Emerald" aria-label="Emerald theme" aria-pressed="false"></button>
-        <button class="theme-dot" type="button" data-theme-set="sunset" title="Sunset" aria-label="Sunset theme" aria-pressed="false"></button>
-        <button class="theme-dot" type="button" data-theme-set="cyber" title="Cyber" aria-label="Cyber theme" aria-pressed="false"></button>
-        <button class="theme-dot" type="button" data-theme-set="obsidian" title="Obsidian" aria-label="Obsidian theme" aria-pressed="false"></button>
-      </div>
       <a class="btn btn-primary btn-sm" href="calculator.html">Free calculator</a>
     </div>
   </header>
@@ -159,8 +270,9 @@
         </div>
       </div>
       <div class="hero-art glass" data-rise>
+        <span class="hero-stamp" aria-hidden="true">Ledger sample<strong>18 DEC 2026</strong></span>
         <img src="same_sale.png" alt="The same $45 sale across six marketplaces, each leaving a different profit">
-        <p class="note">The same $45 sale, six platforms, six different answers. Real numbers from the fee table.</p>
+        <p class="note">Fig. 1 — The same $45 sale, six platforms, six different answers. Real numbers from the fee table.</p>
       </div>
     </section>
 
@@ -171,22 +283,19 @@
         <h2>Three numbers nobody keeps track of</h2>
         <p>Every live seller knows their gross. Almost nobody knows these three, and they decide whether the hours were worth it.</p>
       </div>
-      <div class="grid-3">
-        <div class="card glass num-card gold reveal">
-          <div class="k">Giveaways</div>
-          <div class="v">$0.00</div>
+      <div class="ledger-rows">
+        <article class="num-row reveal">
+          <div class="num-meta"><span class="k">01 — Giveaways</span><span class="v">$0.00</span></div>
           <p class="n">The sale price of a giveaway. The prize and the label you paid are real money, and they are missing from almost every tracker.</p>
-        </div>
-        <div class="card glass num-card reveal">
-          <div class="k">Lot cost per unit</div>
-          <div class="v">?</div>
+        </article>
+        <article class="num-row reveal">
+          <div class="num-meta"><span class="k">02 — Lot cost per unit</span><span class="v">?</span></div>
           <p class="n">A case cost is not an item cost. Until it is split, every profit number for stock sold from that case is a guess.</p>
-        </div>
-        <div class="card glass num-card teal reveal">
-          <div class="k">Profit per live hour</div>
-          <div class="v">/hr</div>
+        </article>
+        <article class="num-row reveal">
+          <div class="num-meta"><span class="k">03 — Profit per live hour</span><span class="v">/hr</span></div>
           <p class="n">Gross tells you how busy you were. This tells you whether to run that format again.</p>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -200,7 +309,8 @@
             shipping and tax included. And since 21 September 2026 the commission rate drops as your sales grow, tier by tier.
             A sheet that multiplies the order total by a flat 8% is wrong on nearly every sale — usually in your favour, which is worse.</p>
         </div>
-        <figure style="margin:0">
+        <figure>
+          <span class="fig-tag">Fig. 2</span>
           <img class="shot" src="fee_anatomy.png" alt="Where a $45 Whatnot sale goes: commission, processing, label, cost and what the seller keeps">
           <p class="note">Whatnot: 8% of the item price (Standard tier) + 2.9% + $0.30 on the whole order. Rates checked 18 Dec 2026.</p>
         </figure>
@@ -209,7 +319,7 @@
 
     <!-- ============ INSIDE THE WORKBOOK ============ -->
     <section class="section" id="inside">
-      <div class="card glass reveal" style="padding:28px">
+      <div class="card glass workbook-card reveal">
         <span class="eyebrow">The workbook</span>
         <h2>What is inside the workbook</h2>
         <div class="table-scroll" style="margin-top:6px">
@@ -225,7 +335,7 @@
             <tr><td><span class="sheet-pill">TAX 1099-K</span></td><td>Gross next to real profit, plus a reserve estimate.</td></tr>
           </table>
         </div>
-        <img class="shot" style="margin-top:20px" src="dashboard.png" alt="Dashboard with gross sales, fees, cost of goods, giveaways and net profit">
+        <img class="shot" style="margin-top:22px" src="dashboard.png" alt="Dashboard with gross sales, fees, cost of goods, giveaways and net profit">
       </div>
     </section>
 
