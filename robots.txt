@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sellerops-hq.github.io/whatnot-profit-calculator/sitemap.xml
