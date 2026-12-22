@@ -117,7 +117,7 @@
         <div class="field">
           <label for="tax">Sales tax the buyer paid ($)</label>
           <input id="tax" type="number" inputmode="decimal" value="3.15" min="0" step="0.01">
-          <div class="hint">Fee basis on eBay, Depop, Etsy</div>
+          <div class="hint">Fee basis on eBay and Depop</div>
         </div>
       </div>
 
@@ -150,8 +150,8 @@
         <div class="field" id="etsyWrap" style="visibility:hidden">
           <label for="etsyBank">Etsy bank account</label>
           <select id="etsyBank">
-            <option value="kr" selected>Korea (6.5% + $0.30)</option>
-            <option value="us">United States (3% + $0.25)</option>
+            <option value="us" selected>United States (3% + $0.25)</option>
+            <option value="kr">Korea (6.5% + $0.30)</option>
           </select>
         </div>
       </div>
@@ -315,7 +315,7 @@
       <li>Poshmark — poshmark.com/posh_guide/get_started_on_poshmark: flat $2.95 under $15, 20% at $15 and above; the buyer pays the label.</li>
       <li>Mercari — mercari.com/us/help_center/article/169 (updated 23 Oct 2026): 10% selling fee on item + buyer-paid shipping.</li>
       <li>Depop — depophelp.zendesk.com/hc/en-gb/articles/360001791127: no US selling fee; payment processing 3.3% + $0.45.</li>
-      <li>Etsy — help.etsy.com/hc/en-us/articles/115014483627 and …/115015628847: listing $0.20, transaction 6.5%, processing by country.</li>
+      <li>Etsy — help.etsy.com/hc/en-us/articles/115014483627 and …/115015628847: listing $0.20, transaction 6.5% on item + shipping (sales tax excluded), processing by country (US 3% + $0.25).</li>
     </ul>
     Vinted and Facebook Marketplace rows are a starting point only — confirm them in your own market.
   </footer>
@@ -331,7 +331,7 @@ const RATES = {
   poshmark: {name:"Poshmark", rate:0.20, fixed:0, base:1, prate:0, pfixed:0, pbase:1},
   mercari:  {name:"Mercari", rate:0.10, fixed:0, base:2, prate:0, pfixed:0, pbase:1},
   depop:    {name:"Depop", rate:0, fixed:0, base:1, prate:0.033, pfixed:0.45, pbase:3},
-  etsy:     {name:"Etsy", rate:0.065, fixed:0, base:3, prate:0.065, pfixed:0.30, pbase:3},
+  etsy:     {name:"Etsy", rate:0.065, fixed:0.20, base:2, prate:0.03, pfixed:0.25, pbase:3},
   vinted:   {name:"Vinted", rate:0, fixed:0, base:1, prate:0, pfixed:0, pbase:1},
   facebook: {name:"Facebook", rate:0.10, fixed:0.80, base:2, prate:0, pfixed:0, pbase:1},
 };
@@ -372,19 +372,30 @@ function feeFor(plat, p, s, t){
 function procFor(plat, p, s, t){
   if (plat === "whatnot") return (p + s + t) * 0.029 + 0.30;
   if (plat === "poshmark") return 0;
+  if (plat === "etsy"){
+    const b = p + s + t; // processing is charged on the full order value, sales tax included
+    return $("etsyBank").value === "us" ? b * 0.03 + 0.25 : b * 0.065 + 0.30;
+  }
   const r = RATES[plat];
-  if (plat === "etsy" && $("etsyBank").value === "us") return (p + s + t) * 0.03 + 0.25;
   return bases(r.pbase, p, s, t) * r.prate + r.pfixed;
+}
+
+/* Poshmark: the buyer pays the label, and buyer-paid shipping is not seller income.
+   Zero both so the main result, comparison, target pricing and break-even all agree. */
+function normalize(plat, v){
+  if (plat !== "poshmark") return v;
+  return Object.assign({}, v, {s: 0, label: 0});
 }
 
 /* Same rules as compute(), for any platform. */
 function evaluate(plat, v){
-  const fee = feeFor(plat, v.p, v.s, v.t);
-  const proc = procFor(plat, v.p, v.s, v.t);
-  const revenue = v.p + v.s + v.tip - v.refund;
+  const w = normalize(plat, v);
+  const fee = feeFor(plat, w.p, w.s, w.t);
+  const proc = procFor(plat, w.p, w.s, w.t);
+  const revenue = w.p + w.s + w.tip - w.refund;
   const payout = revenue - fee - proc;
-  const profit = payout - v.label - v.pack - v.cogs;
-  const margin = (v.p + v.s) > 0 ? profit / (v.p + v.s) : 0;
+  const profit = payout - w.label - w.pack - w.cogs;
+  const margin = (w.p + w.s) > 0 ? profit / (w.p + w.s) : 0;
   return {fee, proc, revenue, payout, profit, margin};
 }
 
@@ -514,13 +525,14 @@ function renderCompare(v){
     const ts = $("tier");
     wn = ` Whatnot uses your ${ts.options[ts.selectedIndex].text.split(" (")[0]} tier and ${$("vertical").value} category.`;
   }
-  $("compareNote").textContent = `Same inputs as the Live Calculator tab: item ${money(v.p)}, buyer shipping ${money(v.s)}, tax ${money(v.t)}, label ${money(v.label)}, packing ${money(v.pack)}, cost ${money(v.cogs)}.${wn} Margin is on item + shipping. Vinted and Facebook Marketplace are a starting point only — confirm them in your own market.`;
+  $("compareNote").textContent = `Same inputs as the Live Calculator tab: item ${money(v.p)}, buyer shipping ${money(v.s)}, tax ${money(v.t)}, label ${money(v.label)}, packing ${money(v.pack)}, cost ${money(v.cogs)}.${wn} Margin is on item + shipping. Etsy is on a US seller basis: 3% + $0.25 processing, and the 6.5% transaction fee is charged on item + shipping (sales tax excluded) plus the $0.20 listing fee. On Poshmark the buyer pays the label and the shipping, so neither is counted. Vinted and Facebook Marketplace are a starting point only — confirm them in your own market.`;
 }
 
 /* ---------- Target pricing ---------- */
 let targetMode = "profit";
 
 function solvePrice(plat, v, mode, target, ceilToCent){
+  v = normalize(plat, v);
   const profitAt = (P) => {
     const fee = feeFor(plat, P, v.s, v.t);
     const proc = procFor(plat, P, v.s, v.t);
@@ -571,7 +583,7 @@ function renderPricing(v){
   const modeText = targetMode === "profit"
     ? `you keep ${money(target)} per sale`
     : `you keep a ${target}% margin on item + shipping`;
-  $("targetNote").textContent = `Price solved so ${modeText} on each platform, using the same inputs as the Live Calculator tab (item ${money(v.p)}, buyer shipping ${money(v.s)}, tax ${money(v.t)}, label ${money(v.label)}, packing ${money(v.pack)}, item cost ${money(v.cogs)}). Rounded up to the cent. Break-even uses the calculator's rule (tips and refunds not counted).`;
+  $("targetNote").textContent = `Price solved so ${modeText} on each platform, using the same inputs as the Live Calculator tab (item ${money(v.p)}, buyer shipping ${money(v.s)}, tax ${money(v.t)}, label ${money(v.label)}, packing ${money(v.pack)}, item cost ${money(v.cogs)}). On Poshmark the buyer-paid shipping and the label are not counted. Rounded up to the cent. Break-even uses the calculator's rule (tips and refunds not counted).`;
 }
 
 /* ---------- Main calculator ---------- */
@@ -579,9 +591,13 @@ let lastValues = null;
 
 function compute(){
   const plat = $("platform").value;
-  const p = num("price"), s = num("ship"), t = num("tax");
-  const label = num("label"), pack = num("pack"), cogs = num("cogs");
+  const p = num("price"), sIn = num("ship"), t = num("tax");
+  const labelIn = num("label"), pack = num("pack"), cogs = num("cogs");
   const tip = num("tip"), refund = num("refund");
+  /* Poshmark: the buyer pays the label and the shipping, so neither is your income or your cost. */
+  const isPosh = plat === "poshmark";
+  const s = isPosh ? 0 : sIn;
+  const label = isPosh ? 0 : labelIn;
 
   $("wnTierWrap").style.visibility = plat === "whatnot" ? "visible" : "hidden";
   $("wnVertWrap").style.visibility = plat === "whatnot" ? "visible" : "hidden";
@@ -601,20 +617,26 @@ function compute(){
     fee = p < 15 ? 2.95 : p * 0.20;
     proc = 0;
     feeLabel = p < 15 ? "Flat $2.95 fee (sale under $15)" : "20% commission";
-    note = "The buyer pays the Poshmark label, so no label cost is counted.";
+    note = "The buyer pays the Poshmark label and the shipping, so neither the label nor buyer-paid shipping is counted.";
   } else {
     const r = RATES[plat];
     fee = bases(r.base, p, s, t) * r.rate + r.fixed;
+    proc = bases(r.pbase, p, s, t) * r.prate + r.pfixed;
     if (plat === "ebay"){
       const b = p + s + t;
       fee = b * 0.136 + (b <= 10 ? 0.30 : 0.40);
       feeLabel = "Final value fee 13.6% + per-order fee";
     }
     if (plat === "facebook") fee = Math.max((p + s) * 0.10, 0.80);
-    proc = bases(r.pbase, p, s, t) * r.prate + r.pfixed;
-    if (plat === "etsy" && $("etsyBank").value === "us"){
-      proc = (p + s + t) * 0.03 + 0.25;
-      procLabel = "Payment processing 3% + $0.25 (US bank)";
+    if (plat === "etsy"){
+      feeLabel = "Transaction fee 6.5% on item + shipping, + $0.20 listing";
+      if ($("etsyBank").value === "us"){
+        procLabel = "Payment processing 3% + $0.25 (US bank)";
+      } else {
+        proc = (p + s + t) * 0.065 + 0.30;
+        procLabel = "Payment processing 6.5% + $0.30 (Korea bank)";
+      }
+      note = "Etsy's 6.5% transaction fee is charged on item + shipping, not on sales tax. The $0.20 listing fee is counted once.";
     }
     if (proc === 0) procLabel = "No processing fee taken from you";
     if (r.rate === 0 && r.prate === 0) feeLabel = "No selling fee";
@@ -626,12 +648,12 @@ function compute(){
 
   const rows = [
     ["Item price", p],
-    ["Buyer-paid shipping", s],
+    [isPosh ? "Buyer-paid shipping (not your income)" : "Buyer-paid shipping", s],
     ["Tip", tip],
     ["Refund", -refund],
     [feeLabel, -fee],
     [procLabel, -proc],
-    ["Label you paid", -label],
+    [isPosh ? "Label you paid (buyer pays it)" : "Label you paid", -label],
     ["Packing", -pack],
     ["Item cost", -cogs],
     ["<strong>You keep</strong>", profit],
@@ -701,7 +723,8 @@ function compute(){
   }
 
   updateDonut({fee, proc, label, pack, cogs, profit});
-  lastValues = {platform: plat, p, s, t, label, pack, cogs, tip, refund};
+  /* Raw inputs: evaluate()/solvePrice() apply the Poshmark rule per platform. */
+  lastValues = {platform: plat, p, s: sIn, t, label: labelIn, pack, cogs, tip, refund};
   renderCompare(lastValues);
   renderPricing(lastValues);
 }
